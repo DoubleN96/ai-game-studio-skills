@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hit feel lab</title><link rel="icon" href="data:,"><style>
+body{margin:0;background:#1b1530;color:#fff2d8;font:16px/1.4 Georgia,serif;display:grid;justify-items:center;gap:12px;padding:14px}canvas{width:min(100%,720px);border-radius:8px;touch-action:manipulation;cursor:pointer}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:0;padding:0}label{display:flex;gap:6px;align-items:center;min-height:36px}button{font:inherit;padding:10px 18px;border:0;border-radius:6px;background:#ffb44c;color:#1b1530;font-weight:700;cursor:pointer}button.alt{background:#55407c;color:#fff2d8}:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+</style></head><body>
+<canvas id="c" width="720" height="380" aria-label="A bell-ringer hits a jar. Tap to strike."></canvas>
+<div><button id="hit">Hit</button> <button id="fin">Finisher</button> <button id="all" class="alt">All off / on</button></div>
+<fieldset id="opts"></fieldset>
+<script>
+// Every ingredient of a good hit, one switch each. Times in ms. Tune them here, then copy the numbers.
+// shakeFall: how long a full shake lasts. drag: speed kept per frame. pop: size of the number when it appears.
+const T = { windup: 160, strike: 50, stop: 65, stopBig: 150, silence: 110, flash: 50, squash: 110, recover: 220, knock: 280, shake: 9, shakeBig: 16, shakeFall: 260, drag: .85, sparks: 18, sparksBig: 60, pop: 1.5, popTime: 120 };
+const names = { windup: 'Wind-up', stop: 'Hit stop', flash: 'White flash', squash: 'Squash', knock: 'Knockback', sparks: 'Sparks', shake: 'Screen shake', number: 'Damage number', sound: 'Sound' };
+const on = Object.fromEntries(Object.keys(names).map(k => [k, true]));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calm) on.shake = on.flash = false;
+const opts = document.getElementById('opts');
+for (const k in names) { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = on[k]; i.onchange = () => on[k] = i.checked; l.append(i, names[k]); opts.append(l); }
+const cv = document.getElementById('c'), g = cv.getContext('2d'), G = window.lab = { hits: 0, blow: null, foe: { x: 440, v: 0 }, sparks: [], nums: [], trauma: 0, freeze: 0, dark: 0 };
+let ac; const noise = (dur, freq, vol, type = 'lowpass') => { const n = ac.sampleRate * dur | 0, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; f.type = type; f.frequency.value = freq; v.gain.value = vol; s.connect(f).connect(v).connect(ac.destination); s.start(); };
+const tone = (from, to, dur, vol) => { const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + dur); v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(.001, t + dur); o.connect(v).connect(ac.destination); o.start(); o.stop(t + dur); };
+const boom = big => { if (!on.sound || !ac) return; const p = .95 + Math.random() * .1; noise(.03, 3500 * p, .5, 'highpass'); tone((big ? 150 : 210) * p, 42, big ? .5 : .16, big ? .7 : .45); noise(big ? .7 : .18, 900 * p, big ? .5 : .3); };
+function strike(big) { if (G.blow) return; ac ??= new AudioContext(); ac.resume(); G.blow = { t: on.windup ? 0 : T.windup, big, landed: false }; }
+function land(b) {
+  b.landed = true; G.hits++; const dmg = b.big ? 188 : 17 + Math.random() * 9 | 0;
+  if (on.stop) G.freeze = b.big ? T.stopBig : T.stop;
+  if (on.shake) G.trauma = b.big ? 1 : .6;
+  if (on.knock) G.foe.v = T.knock * (b.big ? 2 : 1);
+  G.foe.hitAt = 0; G.big = b.big;
+  if (on.sparks) for (let i = 0; i < (b.big ? T.sparksBig : T.sparks); i++) { const a = -Math.PI / 2 + (Math.random() - .1) * 2, v = 120 + Math.random() * (b.big ? 620 : 380); G.sparks.push({ x: G.foe.x - 50, y: 250, vx: Math.cos(a) * v + 90, vy: Math.sin(a) * v, l: .35 + Math.random() * .3 }); }
+  if (on.number) G.nums.push({ x: G.foe.x, y: 122, t: 0, n: dmg, big: b.big });
+  boom(b.big);
+}
+function step(ms) {
+  G.trauma = Math.max(0, G.trauma - ms / T.shakeFall);
+  if (G.freeze > 0) { G.freeze -= ms; return; }            // the world stops, the shake does not
+  const s = ms / 1000, b = G.blow, f = G.foe;
+  if (b) { b.t += ms; const hold = b.big && on.windup ? T.silence : 0; G.dark = b.big && !b.landed ? Math.min(1, b.t / 140) : 0;
+    if (!b.landed && b.t >= T.windup + hold + T.strike) land(b);
+    if (b.t >= T.windup + hold + T.strike + T.recover) G.blow = null; } else G.dark = 0;
+  if (f.hitAt != null) { f.hitAt += ms; if (f.hitAt > 600) f.hitAt = null; }
+  f.x += f.v * s; f.v *= T.drag ** (ms / 16.7); if (!b) f.x += (440 - f.x) * Math.min(1, s * 5);
+  for (const p of G.sparks) { p.x += p.vx * s; p.y += p.vy * s; p.vy += 600 * s; p.l -= s; } G.sparks = G.sparks.filter(p => p.l > 0);
+  for (const n of G.nums) n.t += ms; G.nums = G.nums.filter(n => n.t < 800);
+}
+function draw(now) {
+  const q = G.trauma ** 2 * (G.big ? T.shakeBig : T.shake), b = G.blow, f = G.foe;
+  g.setTransform(1, 0, 0, 1, Math.sin(now * .09) * q, Math.sin(now * .13 + 1) * q); g.fillStyle = '#8a5a70'; g.fillRect(-30, -30, 780, 440);
+  g.fillStyle = '#f2b06a'; g.beginPath(); g.arc(610, 90, 40, 0, 7); g.fill(); g.fillStyle = '#6a4560'; g.beginPath(); g.moveTo(-30, 290); for (let k = -30; k < 780; k += 30) g.lineTo(k, 232 + Math.sin(k * .011) * 26); g.lineTo(780, 290); g.fill(); g.fillStyle = '#7d4a4c'; g.fillRect(-30, 290, 780, 130); g.fillStyle = '#6b3d44'; for (let k = 0; k < 9; k++) g.fillRect(k * 92 - 20, 318 + k * 37 % 48, 54, 5);
+  if (G.dark) { g.fillStyle = `rgba(16,10,34,${G.dark * .75})`; g.fillRect(-30, -30, 780, 440); }
+  let i = 0, lean = 0; // eight drawings: ready, load, load, top, whip, hit, hold, recover
+  if (b) { const left = b.big && on.windup ? T.silence : 0, w = b.t / T.windup; if (b.landed) { const after = b.t - T.windup - left - T.strike; i = after < 60 ? 5 : after < 150 ? 6 : 7; lean = 34; } else if (b.t < T.windup + left) { i = 1 + Math.min(2, w * 3 | 0); lean = -12; } else { i = 4; lean = 22; } }
+  g.imageSmoothingEnabled = false; g.drawImage(hero, i * 78, 0, 78, 80, 262 - 117 + lean, 306 - 240, 234, 240);
+  const h = f.hitAt, sq = on.squash && h != null && h < T.squash ? 1 - h / T.squash : 0; g.save(); g.translate(f.x, 294); g.scale(1 - sq * .28, 1 + sq * .22);
+  const lit = on.flash && h != null && (h < T.flash || G.freeze > 0); const pot = (fill, o) => { g.fillStyle = fill; g.beginPath(); g.ellipse(0, -66, 58 + o, 64 + o, 0, 0, 7); g.fill(); g.fillRect(-30 - o, -150 - o, 60 + o * 2, 34 + o * 2); };
+  pot('#1c1430', 5); pot(lit ? '#fff' : '#b8703f', 0);
+  if (!lit) { g.fillStyle = '#d98e52'; g.fillRect(-40, -98, 14, 40); g.fillRect(-30, -150, 60, 9); g.fillStyle = '#1c1430'; g.fillRect(-26, -84, 13, 16); g.fillRect(8, -84, 13, 16); g.fillRect(-14, -44, 26, 6); } g.restore();
+  if (on.sparks && h != null && h < 70) { g.save(); g.translate(f.x - 52, 250); g.fillStyle = '#fff2b8'; g.beginPath(); for (let k = 0; k < 16; k++) { const r = k % 2 ? 16 : G.big ? 92 : 54, a = k * Math.PI / 8 + .2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); g.restore(); }
+  g.fillStyle = '#ffe9a8'; for (const p of G.sparks) g.fillRect(p.x, p.y, 7, 7);
+  g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#17122a'; for (const n of G.nums) { const pop = 1 + (T.pop - 1) * Math.max(0, 1 - n.t / T.popTime); g.font = `700 ${(n.big ? 64 : 36) * pop | 0}px Georgia`; const y = n.y - n.t * .06; g.strokeText(n.n, n.x, y); g.fillStyle = n.big ? '#ffc83a' : '#fff'; g.fillText(n.n, n.x, y); }
+}
+const hero = new Image(); hero.src = 'bell-ringer.png'; // made in tutorial 2
+let last = performance.now(); (function loop(now) { step(Math.min(50, now - last)); last = now; draw(now); requestAnimationFrame(loop); })(last);
+cv.onpointerdown = () => strike(false); document.getElementById('hit').onclick = () => strike(false); document.getElementById('fin').onclick = () => strike(true);
+document.getElementById('all').onclick = () => { const v = !Object.values(on).some(Boolean); [...opts.querySelectorAll('input')].forEach(i => { i.checked = v; i.onchange(); }); };
+</script></body></html>

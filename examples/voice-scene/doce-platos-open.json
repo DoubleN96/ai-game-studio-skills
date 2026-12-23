@@ -1,0 +1,107 @@
+[
+ {
+  "id": "01",
+  "who": "eusebia",
+  "text": "¿Sabía usted adónde iba?",
+  "start": 0.4,
+  "end": 2.44
+ },
+ {
+  "id": "02",
+  "who": "olalla",
+  "text": "No lo sabía.",
+  "start": 3.24,
+  "end": 4.27
+ },
+ {
+  "id": "03",
+  "who": "eusebia",
+  "text": "Míreme.",
+  "start": 4.72,
+  "end": 5.46
+ },
+ {
+  "id": "04",
+  "who": "olalla",
+  "text": "No lo pregunté.",
+  "start": 6.16,
+  "end": 7.2
+ },
+ {
+  "id": "05",
+  "who": "fermin",
+  "text": "Había un aviso, señora. Se lo di a su marido.",
+  "start": 8.6,
+  "end": 11.28
+ },
+ {
+  "id": "06",
+  "who": "fermin",
+  "text": "Lo cogió del revés. Lo vi. Y me callé.",
+  "start": 11.88,
+  "end": 14.62
+ },
+ {
+  "id": "07",
+  "who": "eusebia",
+  "text": "Decía que había perdido las gafas.",
+  "start": 15.77,
+  "end": 18.05
+ },
+ {
+  "id": "08",
+  "who": "fermin",
+  "text": "¿Hace mucho?",
+  "start": 18.45,
+  "end": 19.28
+ },
+ {
+  "id": "09",
+  "who": "eusebia",
+  "text": "Veinte años. Nunca tuvo gafas.",
+  "start": 20.13,
+  "end": 23.17
+ },
+ {
+  "id": "10",
+  "who": "eusebia",
+  "text": "Siéntese.",
+  "start": 25.57,
+  "end": 26.49
+ },
+ {
+  "id": "11",
+  "who": "olalla",
+  "text": "Señora…",
+  "start": 27.04,
+  "end": 27.81
+ },
+ {
+  "id": "12",
+  "who": "eusebia",
+  "text": "No es que la perdone. Es que se enfría.",
+  "start": 28.11,
+  "end": 30.95
+ },
+ {
+  "id": "13",
+  "who": "jara",
+  "text": "Olalla. Aquella noche yo…",
+  "start": 33.75,
+  "end": 35.88
+ },
+ {
+  "id": "14",
+  "who": "jara",
+  "text": "¡Al pozo todos! Eusebia, el plato se queda.",
+  "start": 37.48,
+  "end": 40.74
+ },
+ {
+  "id": "15",
+  "who": "eusebia",
+  "text": "El plato se viene.",
+  "start": 41.19,
+  "end": 42.53
+ }
+]

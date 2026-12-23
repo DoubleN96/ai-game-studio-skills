@@ -69,7 +69,7 @@ checked game by game: options to draw on and combine, never a menu shown to the 
 | Narrative | graphite and woodcut (*Slay the Princess*, *Pentiment*); manga over 3D dioramas (*Citizen Sleeper*); 2.5D volumetric pixel (*Until Then*) |
 | Idle | desktop companion (*Rusty's Retirement*); high-contrast vector stage (*The Gnorp Apologue*); escalating collage (*Cookie Clicker*) |
 | Auto-battler | tactile inventory grid (*Backpack Battles*); clean vector animals (*Super Auto Pets*); industrial mech diorama (*Mechabellum*) |
-| Tactics | illuminated HD-2D (*Triangle Strategy*, *Songs of Conquest*); cel-shaded comic (*Tactical Breach Wizards*); grid pixel minimal (*Into the Breach*) |
+| Tactics | lit pixel sprites on 3D sets (*Triangle Strategy*, *Songs of Conquest*); cel-shaded comic (*Tactical Breach Wizards*); grid pixel minimal (*Into the Breach*) |
 | Soulslike | monumental dark fantasy (*Elden Ring*); belle-époque gothic (*Lies of P*); saturated cartoon (*Another Crab's Treasure*) |
 | Factory | pristine geometric void (*Shapez 2*); grimy 2D dieselpunk (*Factorio*); first-person industrial (*Satisfactory*) |
 | Survival craft | low-poly meshes with volumetric light (*Valheim*); voxel masonry (*Enshrouded*) |

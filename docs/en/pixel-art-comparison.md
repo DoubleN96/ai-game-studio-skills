@@ -15,7 +15,7 @@ Test from 23 December 2026: two enemies, two villagers, a market stall, a floor 
 ## What worked
 
 - Describe the silhouette first and the materials second. If it does not read in black at a small size, it is not good enough.
-- Flat magenta background (`#FF00FF`), no floor and no shadows, so cutting out is painless.
+- Flat magenta background (`#FF00FF`), no floor and no shadows, so cutting out is painless. If something in the drawing is pink or purple, use green (`#00FF00`). [Our script](02-pixel-characters.md#4-turn-the-sheet-into-sprites) cuts both.
 - Give the palette in hex, split by material.
 - To get several figures at the same size, ask for them together on one sheet and use earlier ones as reference.
 - Always convert the result to real pixels with code: what looks like pixel art often does not sit on a grid.

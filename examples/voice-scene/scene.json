@@ -1,0 +1,157 @@
+{
+ "title": "Doce platos",
+ "language": "es-ES",
+ "clips": "clips-open",
+ "cast": {
+  "eusebia": {
+   "name": "Eusebia",
+   "color": "#e08aa0",
+   "voice_description": "Female, 66 years old, native Castilian Spanish from Spain, clear theta (distinción), not Latin American. Low contralto, broad chest resonance, warm dark timbre with a faint grain of age. Measured rhythm, rounded vowels and decisive downward endings. A village woman accustomed to serving meals and giving orders. Quiet authority, practical tenderness, considerable emotional strength.",
+   "voice_sample": "Deja las cazuelas junto a la cesta y acerca esas seis tazas azules a la mesa."
+  },
+  "olalla": {
+   "name": "Olalla",
+   "color": "#8fb0f0",
+   "voice_description": "Female, 34 years old, native Castilian Spanish from Spain, clear theta (distinción), not Latin American. Mid-low pitch, compact focused resonance, dry matte timbre and firm consonant attacks. Short economical phrases with abrupt clean endings. Physically capable, guarded and accustomed to responsibility. Affection emerges through practical instructions. Keeps her feelings tightly contained behind ordinary speech.",
+   "voice_sample": "Ajusta esas dos cuerdas, cierra la caja y deja las piezas pequeñas junto a la escalera."
+  },
+  "fermin": {
+   "name": "Fermín",
+   "color": "#b5cf7a",
+   "voice_description": "Male, 58 years old, native Castilian Spanish from Spain, clear theta (distinción), not Latin American. Mid-register baritone with slightly nasal placement, weathered sandy texture and a gentle rasp. Conversational, lilting cadence, accustomed to telling little stories along the road. Sociable, resourceful and quietly self-conscious. His rhythm becomes unusually plain whenever he feels exposed.",
+   "voice_sample": "Si despeja antes de las once, cruzamos la plaza y recogemos los cestos junto al concejo."
+  },
+  "jara": {
+   "name": "Jara",
+   "color": "#f59a5a",
+   "voice_description": "Female, 19 years old, native Castilian Spanish from Spain, clear theta (distinción), not Latin American. High-mid pitch, bright forward resonance, clear youthful timbre with a fine metallic edge. Agile articulation, quick connected syllables and lively pitch changes. Sharp-minded, impulsive and cheeky, with an instinct for taking charge. Sudden vulnerability interrupts her otherwise effortless verbal momentum.",
+   "voice_sample": "Ya sé dónde están las tijeras, las cintas azules y los cascabeles de la caja pequeña."
+  }
+ },
+ "lines": [
+  {
+   "id": "01",
+   "who": "eusebia",
+   "text": "¿Sabía usted adónde iba?",
+   "en": "Did you know where it was going?",
+   "mood": "",
+   "pause_ms": 0
+  },
+  {
+   "id": "02",
+   "who": "olalla",
+   "text": "No lo sabía.",
+   "en": "I didn't know.",
+   "mood": "dry",
+   "pause_ms": 800
+  },
+  {
+   "id": "03",
+   "who": "eusebia",
+   "text": "Míreme.",
+   "en": "Look at me.",
+   "mood": "",
+   "pause_ms": 450
+  },
+  {
+   "id": "04",
+   "who": "olalla",
+   "text": "No lo pregunté.",
+   "en": "I didn't ask.",
+   "mood": "sad",
+   "pause_ms": 700
+  },
+  {
+   "id": "05",
+   "who": "fermin",
+   "text": "Había un aviso, señora. Se lo di a su marido.",
+   "en": "There was a notice, ma'am. I gave it to your husband.",
+   "mood": "",
+   "pause_ms": 1400
+  },
+  {
+   "id": "06",
+   "who": "fermin",
+   "text": "Lo cogió del revés. Lo vi. Y me callé.",
+   "en": "He held it upside down. I saw. And I kept quiet.",
+   "mood": "sad",
+   "pause_ms": 600,
+   "gain_db": -1
+  },
+  {
+   "id": "07",
+   "who": "eusebia",
+   "text": "Decía que había perdido las gafas.",
+   "en": "He used to say he had lost his glasses.",
+   "mood": "warm",
+   "pause_ms": 1150
+  },
+  {
+   "id": "08",
+   "who": "fermin",
+   "text": "¿Hace mucho?",
+   "en": "Long ago?",
+   "mood": "",
+   "pause_ms": 400
+  },
+  {
+   "id": "09",
+   "who": "eusebia",
+   "text": "Veinte años. Nunca tuvo gafas.",
+   "en": "Twenty years. He never had glasses.",
+   "mood": "sad",
+   "pause_ms": 850
+  },
+  {
+   "id": "10",
+   "who": "eusebia",
+   "text": "Siéntese.",
+   "en": "Sit down.",
+   "mood": "",
+   "pause_ms": 2400
+  },
+  {
+   "id": "11",
+   "who": "olalla",
+   "text": "Señora…",
+   "en": "Ma'am…",
+   "mood": "sad",
+   "pause_ms": 550,
+   "gain_db": -2
+  },
+  {
+   "id": "12",
+   "who": "eusebia",
+   "text": "No es que la perdone. Es que se enfría.",
+   "en": "It's not that I forgive you. It's that it's getting cold.",
+   "mood": "warm",
+   "pause_ms": 300
+  },
+  {
+   "id": "13",
+   "who": "jara",
+   "text": "Olalla. Aquella noche yo…",
+   "en": "Olalla. That night I…",
+   "mood": "sad",
+   "pause_ms": 2800,
+   "gain_db": -2
+  },
+  {
+   "id": "14",
+   "who": "jara",
+   "text": "¡Al pozo todos! Eusebia, el plato se queda.",
+   "en": "Everyone to the well! Eusebia, the plate stays.",
+   "mood": "alarm",
+   "pause_ms": 1600,
+   "gain_db": 2.5
+  },
+  {
+   "id": "15",
+   "who": "eusebia",
+   "text": "El plato se viene.",
+   "en": "The plate comes with me.",
+   "mood": "",
+   "pause_ms": 450
+  }
+ ]
+}

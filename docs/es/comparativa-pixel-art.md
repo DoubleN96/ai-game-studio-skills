@@ -15,7 +15,7 @@ Prueba del 23/12/2026: dos enemigos, dos vecinos, un puesto de mercado, un suelo
 ## Lo que nos ha funcionado
 
 - Describir primero la silueta y después los materiales. Si no se reconoce en negro y en pequeño, no vale.
-- Fondo magenta plano (`#FF00FF`), sin suelo ni sombras, para recortar sin sufrir.
+- Fondo magenta plano (`#FF00FF`), sin suelo ni sombras, para recortar sin sufrir. Si algo del dibujo es rosa o morado, mejor verde (`#00FF00`). [Nuestro guion](02-personajes-pixel.md#4-convierte-la-lámina-en-sprites) corta los dos.
 - Dar la paleta en hexadecimal y repartida por materiales.
 - Para que varias figuras salgan al mismo tamaño, pedirlas juntas en una hoja y usar las anteriores como referencia.
 - Llevar siempre el resultado a píxel real con código: lo que parece pixel art muchas veces no encaja en una rejilla.

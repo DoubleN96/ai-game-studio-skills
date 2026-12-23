@@ -1,25 +1,163 @@
-# Skills de videojuegos (Claude Code Game Studios)
+# AI Game Studio Skills
 
-Un juego hecho casi entero por agentes de IA: [Marea Chispa](https://stratomai.itch.io/marea-chispa). Este repo contiene las skills y el workflow con que se construyó.
+[English](README.md) · [Juega a nuestros juegos](https://stratomai.com/juegos) · [Galería](GALLERY.md) · [Tutoriales](#tutoriales)
 
-Origen: https://github.com/Donchitos/Claude-Code-Game-Studios (licencia MIT, ver LICENSE). Esta carpeta es una copia + la versión adaptada para Codex.
+![Trozos de nuestros juegos: un pueblo en píxel, un remate con una campana gigante, una cangreja con un faro, gominolas cortadas y una captura de una entre 769.231](docs/img/hero.gif)
 
-## Claude Code
-Copia `claude-code/*` dentro de la carpeta `.claude/` de tu proyecto (o de `~/.claude/` para tenerlas siempre) y `CLAUDE.md` en la raíz del proyecto. Luego en Claude Code: `/brainstorm`, `/quick-design`, `/prototype`, `/team-combat`, `/balance-check`, `/playtest-report`, `/launch-checklist`... (unas 78 skills, más agentes y reglas).
+**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 79 skills y siete tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
 
-## Codex (OpenAI)
-Copia las carpetas de `skills-codex/` a `~/.codex/skills/` (ya llevan el prefijo `gamestudio-`). Reinicia Codex y pídele, por ejemplo: «usa gamestudio-brainstorm para proponer 3 juegos tipo survivors».
+Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban y discuten entre ellos.
 
-## Consejo
-Empieza por brainstorm → quick-design → scope-check → prototype → playtest-report.
+<p>
+<a href="https://stratomai.com/juegos/marea-chispa/jugar/"><img src="gallery/marea-chispa/02.webp" width="120" alt="Marea Chispa: una medusa rodeada de enemigos de élite"></a>
+<a href="https://stratomai.com/juegos/gomi-asedio/jugar/"><img src="gallery/gomi-asedio/02.webp" width="120" alt="Gomi Asedio: una gominola gigante sobre la tarta"></a>
+<a href="https://stratomai.com/juegos/chispa-abisal/jugar/"><img src="gallery/chispa-abisal/02.webp" width="120" alt="Chispa Abisal: una medusa arcoíris secreta, una entre 111.112"></a>
+<a href="https://stratomai.com/juegos/prototipos/bolas-de-feria/"><img src="gallery/bolas-de-feria/04.webp" width="120" alt="Bolas de Feria: una supernova llena el puesto"></a>
+<a href="https://stratomai.com/juegos/prototipos/aaa-1/"><img src="gallery/maralta/05.webp" width="120" alt="Maralta: el corazón abierto de la cangreja del faro"></a>
+<a href="https://stratomai.com/juegos/zarpitas/jugar/"><img src="gallery/zarpitas/cover.webp" width="120" alt="Zarpitas: un gato naranja corre por el muro del puerto"></a>
+</p>
 
-## Qué más hay
-- [Pixel art con GPT, Gemini y código, comparados](docs/es/comparativa-pixel-art.md) ([in English](docs/en/pixel-art-comparison.md)).
-- `workflows/multi-agent-game-build.example.js`: ejemplo anonimizado del workflow multiagente con el que construimos el juego (dueños por ficheros disjuntos + 3 jugadores de prueba + 2 rondas + entrega). Sirve de plantilla para la herramienta Workflow de Claude Code.
-- Skills de vídeo/medios de terceros que usamos (no se redistribuyen aquí, instálalas desde su origen): [HyperFrames](https://github.com/heygen-com/hyperframes), [Remotion](https://github.com/remotion-dev/skills), [Manim](https://github.com/3b1b/manim).
+Pulsa uno y juega. Van en el navegador y sin registro. [Mira todas las capturas](GALLERY.md).
 
-## Cómo trabajamos (resumen)
-1. Un orquestador (Claude Code) reparte; Codex (GPT-6.3 Astra, esfuerzo medio) escribe el código; Google Flow genera imágenes y música.
-2. Ejecutar Codex sin interfaz: `codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6.3-astra -c model_reasoning_effort=medium "<tarea>" </dev/null` (cerrar stdin o se cuelga).
-3. Cada ronda: varios agentes construyen en paralelo y 3 jugadores de prueba lo juegan y reportan fallos antes de entregar.
-4. Móvil: Capacitor (Android) + PWA para iPhone. Cofres con probabilidades visibles y sin vender moneda del gacha (exigido por las tiendas).
+## Escúchalo: cuatro personajes y una cena
+
+Escribimos a cuatro personas, le dimos una voz a cada una y las sentamos a la mesa.
+
+- [«Doce platos»](examples/voice-scene/doce-platos-open.mp3), hecha con modelos abiertos. MP3 de 43 segundos. Puede que GitHub lo descargue en vez de reproducirlo.
+- [Cómo hacer la tuya](docs/es/01-voces.md) y verla con retratos y subtítulos
+
+Todas las voces están hechas con IA y no se ha grabado ni imitado a nadie real. Antes de vender algo con voces, lee [lo que encontramos sobre las licencias](docs/es/01-voces.md#6-antes-de-vender-nada).
+
+## Empieza aquí
+
+Necesitas [Claude Code](https://claude.com/claude-code) o [Codex](https://developers.openai.com/codex), y `git`.
+
+**1. Descárgalo**
+
+```bash
+git clone https://github.com/DoubleN96/ai-game-studio-skills.git
+```
+
+**2. Instálalo en un proyecto nuevo**
+
+Con Claude Code:
+
+```bash
+mkdir -p mi-juego/.claude
+cp -r ai-game-studio-skills/claude-code/. mi-juego/.claude/
+cp ai-game-studio-skills/CLAUDE.md ai-game-studio-skills/project.yaml mi-juego/
+cp -r ai-game-studio-skills/project-docs mi-juego/docs
+cd mi-juego && git init && claude
+```
+
+Con Codex:
+
+```bash
+mkdir -p ~/.codex/skills mi-juego/.claude
+cp -r ai-game-studio-skills/skills-codex/. ~/.codex/skills/
+cp -r ai-game-studio-skills/claude-code/. mi-juego/.claude/
+cp ai-game-studio-skills/project.yaml mi-juego/
+cp -r ai-game-studio-skills/project-docs mi-juego/docs
+cd mi-juego && git init && codex
+```
+
+**3. Pide algo pequeño**
+
+```text
+/prototype un juego de un dedo en el que un gato atrapa peces que caen.
+Un solo HTML, sin librerías, que se entienda en 30 segundos. Pantalla de móvil en vertical.
+```
+
+Antes de construir te hace unas preguntas y escribe un resumen de una página. La primera pantalla puede sugerirte `/start`: déjalo para más tarde.
+
+La carpeta `.claude` hace falta en los dos casos: las skills de Codex usan sus guiones y sus guías.
+
+En Codex: *«Usa gamestudio-prototype para hacer…»* y el mismo texto.
+
+**4. Juega.** Después di lo que has sentido, no lo que hay que programar: «el primer pez tarda mucho», «no noto cuándo atrapo uno». Ese es tu trabajo, y lo mejor de todo.
+
+Para algo más grande, sigue este orden: `/brainstorm` → `/quick-design` → `/scope-check` → `/prototype` → `/playtest-report`.
+
+Los archivos de Claude Code traen hooks, que son guiones pequeños que se ejecutan solos, y una lista de órdenes permitidas. Echa un ojo a `claude-code/hooks/` y a `claude-code/settings.json` antes de instalarlos, como con cualquier herramienta. Si tu proyecto ya tiene una carpeta `.claude`, copia con cuidado: estos archivos pueden sustituir a los tuyos.
+
+## Tutoriales
+
+Cada uno trae órdenes para copiar y un ejemplo que puedes abrir. El 6 usa la escena de voces. Instala antes las [herramientas](#herramientas-para-los-tutoriales).
+
+| | Vas a hacer | Pruébalo ya |
+|---|---|---|
+| 1. [Voces](docs/es/01-voces.md) | Personajes con voz que se contestan, con subtítulos | [Escena](examples/voice-scene/) |
+| 2. [Personajes en píxel](docs/es/02-personajes-pixel.md) | De una ficha de personalidad a un sprite animado | [Lámina y guion](examples/pixel-character/) |
+| 3. [Combate](docs/es/03-combate.md) | Golpes que se sienten y remates | [Laboratorio](examples/hit-feel/) |
+| 4. [Música y sonido](docs/es/04-musica-y-sonido.md) | Un bucle y cuatro efectos desde cero | [Sintetizador](examples/sound/) |
+| 5. [Multijugador](docs/es/05-multijugador.md) | Salas con un código de cuatro letras | [Relevo](examples/relay/) |
+| 6. [De web a APK](docs/es/06-de-web-a-apk.md) | Tu juego en Android | [Escena de voces](examples/voice-scene/) |
+| 7. [Revisión con agentes](docs/es/07-revision-con-agentes.md) | Jugadores y críticos que dicen que no | [Prueba rápida](examples/playtest/) |
+
+También: [el mismo pixel art hecho con GPT, con Gemini y con código](docs/es/comparativa-pixel-art.md), comparado.
+
+Para tráileres y escenas animadas tenemos otro repositorio abierto: [Make Your Own Anime Studio](https://github.com/DoubleN96/make-your-own-anime-studio).
+
+### Herramientas para los tutoriales
+
+Las órdenes son para una terminal de Mac o de Linux. En Windows, instala [WSL](https://learn.microsoft.com/windows/wsl/install) y sigue la línea de Linux.
+
+```bash
+brew install python ffmpeg                             # Mac, con Homebrew
+sudo apt install python3 python3-venv ffmpeg           # Linux y WSL
+```
+
+Después, en una **terminal nueva**, para que tu agente siga abierto en la otra:
+
+```bash
+cd ai-game-studio-skills          # este repositorio, no tu juego
+python3 -m venv .venv
+source .venv/bin/activate         # repite esta línea en cada terminal nueva
+pip install numpy pillow
+```
+
+Ejecuta todos los tutoriales desde esa carpeta. El 5, el 6 y el 7 también necesitan [Node](https://nodejs.org) 22.
+
+## Cómo se hicieron de verdad nuestros juegos
+
+La forma de trabajar es común: equipos pequeños de agentes, cada uno con sus archivos, y luego otros que juegan y se quejan. Las herramientas cambian de un juego a otro. **No todos usaron las skills de este repositorio**, así que esto es lo que hemos podido comprobar en nuestras notas y en el código:
+
+| Juego | Nuestras skills | Dibujos y sonido |
+|---|---|---|
+| [Marea Chispa](https://stratomai.com/juegos/marea-chispa) | Sí, varias | **Dibujos:** Google Flow y código<br>**Sonido:** Flow Music, en música y efectos |
+| [Chispa Abisal](https://stratomai.com/juegos/chispa-abisal) | Sí, para el equilibrio | **Dibujos:** Google Flow<br>**Sonido:** Mirli, Flow Music |
+| [Zarpitas](https://stratomai.com/juegos/zarpitas) | En el plan | **Dibujos:** Google Flow<br>**Sonido:** Código propio, Mirli |
+| [Arrecife Chispa](https://stratomai.com/juegos/prototipos/proto-1/) (prototipo) | Sí | **Dibujos:** Código<br>**Sonido:** De Marea Chispa (Flow Music) |
+| [Gomi Asedio](https://stratomai.com/juegos/gomi-asedio) | No consta | **Dibujos:** Google Flow<br>**Sonido:** Código propio, Mirli |
+| [Bolas de Feria](https://stratomai.com/juegos/bolas-de-feria) | No consta | **Dibujos:** Con código<br>**Sonido:** Código propio |
+| [Pulse Ward](https://stratomai.com/juegos/pulse-ward) | No consta | **Dibujos:** Con código<br>**Sonido:** Código propio |
+| [Maralta](https://stratomai.com/juegos/maralta) | No consta | **Dibujos:** 3D con código, con three.js. La hizo Claude Opus 5.6<br>**Sonido:** Código propio |
+| [Your Legend](https://stratomai.com/juegos/your-legend) | No consta | **Dibujos:** No se enseña aquí<br>**Sonido:** Sin comprobar |
+| Los demás prototipos | No consta | **Dibujos:** Varios<br>**Sonido:** Varios |
+
+La mayor parte del código la escribieron Codex y Claude Code. Las personas eligieron las ideas, jugaron y tiraron mucho a la basura.
+
+## Qué hay dentro
+
+```text
+claude-code/    agentes, skills, reglas, hooks, guiones y guías (se copia en .claude/)
+skills-codex/   las mismas skills para Codex, con el prefijo gamestudio-
+docs/           tutoriales en inglés y en español
+examples/       cosas pequeñas que funcionan
+gallery/        capturas
+project-docs/   notas de cada motor que leen las skills (se copia en docs/ de tu juego)
+workflows/      una plantilla multiagente
+```
+
+Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada.
+
+## Crédito y licencia
+
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
+
+- **Código y textos:** MIT. Mira [LICENSE](LICENSE).
+- **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.
+- **Voces:** muestras hechas con IA, y no para reutilizar. [Con qué herramienta se hizo cada una](LICENSE-ASSETS.md).
+- La lámina de la campanera se hizo con [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de 0x0funky (MIT).
+
+¿Has hecho algo con esto? Abre un issue con el enlace. Queremos jugarlo.

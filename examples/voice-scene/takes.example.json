@@ -1,0 +1,28 @@
+{
+ "language": "Native Castilian Spanish from Spain, clear theta for c and z, apical s, tapped r; never an English or Latin American accent",
+ "cast": {
+  "eusebia": {
+   "voice": "PUT_YOUR_VOICE_ID_HERE",
+   "description": "old woman of 75, very LOW dark contralto, almost as low as a man, around 135 Hz, heavy chest voice worn and cracked by age, full steady voice, no audible breaths or sighs, dry, firm, every statement falls at the end"
+  }
+ },
+ "takes": [
+  {
+   "id": "eusebia_1",
+   "who": "eusebia",
+   "pace": 13,
+   "gap": 0.8,
+   "lines": [
+    "Mi marido salía cada mañana a cruzar el puente, y yo le dejaba la cena hecha.",
+    "¿Sabía usted adónde iba?",
+    "Míreme.",
+    "Decía que había perdido las gafas.",
+    "Veinte años. Nunca tuvo gafas.",
+    "Ande, coja esa silla.",
+    "Siéntese.",
+    "No es que la perdone. Es que se enfría."
+   ],
+   "keep": [1, 2, 3, 4, 6, 7]
+  }
+ ]
+}

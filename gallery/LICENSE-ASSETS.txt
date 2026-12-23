@@ -1,0 +1,2 @@
+The pictures, characters and voices in this folder are not under the MIT licence. Do not reuse them. See ../LICENSE-ASSETS.md
+Las imágenes, los personajes y las voces de esta carpeta no entran en la licencia MIT. No los reutilices. Mira ../LICENSE-ASSETS.md

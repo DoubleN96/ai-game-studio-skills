@@ -1,64 +1,79 @@
+// Template: one round of builders, players and a critic, repeated until the critic says yes.
+//
+// How to use it (Claude Code, which runs this file with its Workflow tool):
+//   1. Copy it into your game project and write your game in GAME and your files in BUILDERS.
+//   2. Ask: "Run the workflow in multi-agent-game-build.example.js".
+//   With another tool, read it as a recipe: each agent(...) is one conversation with that text.
+//
+// It starts 17 agents in two rounds, so it uses a lot of your plan. Begin with ROUNDS = 1.
+// This is a short, general version of the one we used for Marea Chispa. We checked its syntax,
+// but we have not run this version from start to finish.
 export const meta = {
-  name: 'marea-chispa-v3',
-  description: 'Marea Chispa v3: 100x addictive pass (VFX, weapons, run roulette, music wiring, multiplayer) with parallel builders and 3 live playtesters, 2 rounds, then rebuild APK',
-  phases: [
-    { title: 'Research', detail: 'mine the most profitable/attractive mechanics of top survivors and gacha games' },
-    { title: 'Round 1', detail: '5 builders (disjoint files) + 3 playtesters on HEAD in parallel' },
-    { title: 'Round 2', detail: 'fix playtest findings, second parallel pass' },
-    { title: 'Ship', detail: 'integrate, build v3 APK/AAB, verify, multiplayer server deploy' },
-  ],
+  name: 'multi-agent-game-build',
+  description: 'Builders with separate files, three players, one critic, then delivery',
+  phases: [{ title: 'Build' }, { title: 'Play' }, { title: 'Judge' }, { title: 'Deliver' }],
 }
 
-const PROJ = '<YOUR_PATH>'
-const COMMON = `Project: ${PROJ} — HTML5 canvas game «Marea Chispa» (one-finger survivors, 7 invented neon-jellyfish pilots) wrapped with Capacitor into Android APK/AAB. Existing v2 (committed): audio.js, art.js, game.js, menu.js, config.js, assets/music/*.mp3 (6 Flow Music tracks, NOT yet wired in), docs/GDD.md, PROGRESS.md, a QA script in the repo.
-Owner's orders (the owner): make it «100 veces más adictivo»: LOTS of effects, attacks and aesthetic juice; the screen must feel ALIVE (it moves, pulses, zooms, rises and falls); explosive «pum-splash» feel; every ~45-60 s of a run a ROULETTE appears that gives skills, multiplies stats or takes things away (gamble); gacha/probability/statistics/chests/loot, collectibles, streaks, missions, events. Look at what is most profitable and attractive in the top survivors/gacha games and copy the MECHANICS (never their names, characters, art, music or levels).
-Hard limits: VIRTUAL currency only, no real-money gambling, drop odds visible in-game (Google Play loot-box policy), no real ad SDKs (stubs only), original assets only, nothing public (local git; a PRIVATE GitHub repo only for the multiplayer server deploy step).
-Engine: ALWAYS use OpenAI Codex as your coding engine: cd ${PROJ} && codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6.3-astra -c model_reasoning_effort=medium "<prompt>" </dev/null  (stdin closed; bypass flag needed since bwrap is broken; confine to ${PROJ}). Codex has ~78 gamestudio-* skills in ~/.codex/skills plus motion-graphics, make-interfaces-feel-better, design-motion-principles, impeccable, taste, scrollcraft: name the relevant ones in the prompt. Review every diff yourself, commit only your own files with a clear message (no attribution lines).
-Rules: never pkill/kill by name; browsers only your own headless Chrome (own port) or the Pi's Brave via your own tunnel, never CDP localhost:9333; don't message anyone; no spending; no secrets in the repo; the Android SDK is in <YOUR_PATH> and the signing files in <YOUR_PATH> (never print the password).`
+const ROUNDS = 2
+const GAME = `Project: the current folder. A one-finger browser game, portrait phone screen, no libraries.
+The idea in one sentence: <WRITE IT HERE>. The player should feel: <WRITE IT HERE>.
+Rules: original art, names and sounds only. No real money. Every random reward shows its odds.
+Do not publish, send messages, spend money or read secrets. Work only inside this folder.
+Edit only the files you own. Commit only those files, with a clear message.`
 
-const BRIEF = { type: 'object', properties: { brief: { type: 'string' }, mechanics: { type: 'array', items: { type: 'string' } } }, required: ['brief', 'mechanics'] }
-const DONE = { type: 'object', properties: { changed_files: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' }, interface: { type: 'string' }, ok: { type: 'boolean' } }, required: ['changed_files', 'summary', 'ok'] }
-const FINDINGS = { type: 'object', properties: { bugs: { type: 'array', items: { type: 'string' } }, feel: { type: 'array', items: { type: 'string' } }, perf_fps: { type: 'string' } }, required: ['bugs', 'feel'] }
-const MPSCHEMA = { type: 'object', properties: { server_url: { type: 'string' }, deployed: { type: 'boolean' }, notes: { type: 'string' } }, required: ['deployed'] }
-
-phase('Research')
-const research = await agent(`${COMMON}\n\nRESEARCH. Using web search/fetch (public pages only; no sign-ups): find what makes the top mobile/Steam survivors-like and gacha games most addictive AND most profitable (Vampire-Survivors-likes, Megabonk, Brotato, Archero, Survivor.io; gacha/loot-box loops; roulette/wheel mid-run events; ad-reward placement; session length; retention D1/D7 benchmarks; live-ops cadence). Output a compact design brief (≤ 60 lines) with concrete numbers (drop rates, pity, wheel odds, reward multipliers, event cadence) and a prioritized list of mechanics to add to Marea Chispa, flagging anything Google Play restricts. Save it to ${PROJ}/docs/RESEARCH_ADDICTION.md and return it.`, { label: 'research', phase: 'Research', schema: BRIEF })
-
-const OWNERS = [
-  { key: 'vfx', files: 'js/fx.js (create) and style.css', task: 'a full VFX layer exposed as window.FX: particle systems (explosion, splash, sparks, trails, confetti), shockwaves, screen shake with trauma model, hit-stop/slow-mo on kills and crits, camera zoom pulses and slight rotation/tilt, chromatic-aberration/glow/bloom-like effects via canvas compositing, floor ripples, pulsing neon background that reacts to music intensity and wave number, damage numbers, combo counter with escalating effects, rarity glow. Performance budget: 60 fps with 300+ enemies on a mid phone (pool objects, cap particles, adapt quality).' },
-  { key: 'weapons', files: 'js/game.js and js/weapons.js (create)', task: 'many more attack types and evolutions (orbit blades, chain lightning, boomerang, mines, laser sweep, nova, summons, DoT pools, dash-strike), weapon synergies and 6 evolution recipes, enemy variety and 3 bosses, elite waves, a pickup magnet, and the hooks where FX.* effects fire (call window.FX if present) plus a clean hook for the roulette (window.Roulette.open(state, onDone) when game time crosses each 45-60 s mark, pausing the sim). You own game.js: wire the roulette and the music-intensity signal (window.Audio2.setIntensity(0..1) if present).' },
-  { key: 'roulette', files: 'js/roulette.js (create)', task: 'the mid-run ROULETTE module window.Roulette.open(state, onDone): full-screen spin with tick sounds hooks, weighted segments with VISIBLE odds, outcomes: gain a skill/weapon, multiply a stat (x1.5/x2/x3), jackpot (several upgrades), curse/minus (lose HP/speed/cooldown), double-or-nothing gamble (risk the last upgrade), near-miss animation, pity so bad spins are followed by good ones, streak multiplier carried through the run, a cool-down. Pure module: reads/modifies the passed state object through documented fields (document them in a header comment and in your report as `interface`).' },
-  { key: 'audio-wire', files: 'js/audio.js', task: 'wire the 6 generated tracks in assets/music/ (menu_theme, battle_a, battle_b, battle_boss, chest_legendary, victory): streaming/looping with crossfades, switch to battle_boss on boss waves, battle_a/battle_b alternating by wave, chest_legendary and victory as stings, ducking under big SFX, intensity layer (a filter/gain sweep) driven by Audio2.setIntensity(0..1), mute/volume settings persisted, mobile autoplay unlock, graceful fallback to the existing procedural WebAudio music if a file fails. Keep the whole thing exposed as window.Audio2 (keep old API names working). Check in the Capacitor www copy that only assets/music/*.mp3 (not music_src_raw) is packaged.' },
-  { key: 'meta-live', files: 'js/menu.js and js/meta.js (create)', task: 'the meta layer: collection book with rarity sets and completion bonuses, statistics screen (runs, kills, luck, pity counters, odds and what you pulled), daily missions + weekly event rotation, season-style battle pass track (virtual only), more chest tiers with visible odds, duplicate-to-shard conversion, friend/online lobby entry button that opens a Lobby stub (window.Lobby.open() if present), lucky-hour banner, push-style local reminders text, and clear «odds» button on every random screen.' },
+// One owner per file. Two agents in the same file undo each other's work.
+const BUILDERS = [
+  { key: 'rules', files: 'js/game.js', task: 'the main loop, controls, difficulty and end of a run' },
+  { key: 'feel', files: 'js/fx.js, style.css', task: 'hit stop, shake, sparks and numbers, with a reduced-motion mode. 60 frames a second on a mid-range phone' },
+  { key: 'sound', files: 'js/audio.js', task: 'effects and music, silent until the first tap, with a mute button that is remembered' },
+  { key: 'menus', files: 'js/menu.js, index.html', task: 'title, pause, results and saved progress' },
 ]
 
-async function playtests(round, note) {
-  return parallel(['newcomer (first 3 minutes, onboarding clarity, is it fun immediately?)', 'grinder (10 consecutive runs, meta economy, pity/odds correctness, boredom points)', 'breaker (edge cases, rapid taps, rotation, background/foreground, low-end performance, memory, console errors)'].map(p => () =>
-    agent(`${COMMON}\n\nYou are a PLAYTESTER (${p}) in round ${round}. Test the CURRENT committed build (git HEAD) headless in your own Chrome, with real input simulation and screenshots saved to docs/evidence/r${round}-*.png. ${note}\nReport concrete bugs (with repro) and feel problems («this moment is flat / confusing / not addictive enough»), plus measured FPS. Don't edit code. Write your findings to docs/PLAYTEST_R${round}_${p.split(' ')[0]}.md as well.`,
-      { label: `playtest-r${round}:${p.split(' ')[0]}`, phase: round === 1 ? 'Round 1' : 'Round 2', schema: FINDINGS })))
+const PLAYERS = [
+  'impatient: 20 seconds of patience, one thumb',
+  'careful: reads everything and looks for unfair odds',
+  'breaker: turns the phone, taps fast, leaves and comes back',
+]
+
+const BUILT = { type: 'object', required: ['ok', 'summary'], properties: { ok: { type: 'boolean' }, summary: { type: 'string' }, needs_from_others: { type: 'string' } } }
+const PLAYED = { type: 'object', required: ['bugs', 'boring', 'again'], properties: { bugs: { type: 'array', items: { type: 'string' } }, boring: { type: 'string' }, again: { type: 'boolean' } } }
+const VERDICT = { type: 'object', required: ['pass', 'fixes'], properties: { pass: { type: 'boolean' }, fixes: { type: 'array', items: { type: 'string' } } } }
+
+let fixes = []
+let verdict = null
+for (let round = 1; round <= ROUNDS; round++) {
+  phase('Build')
+  const built = await parallel(BUILDERS.map(b => () => agent(
+    `${GAME}\n\nYou own ONLY: ${b.files}. Build or improve: ${b.task}.
+${fixes.length ? `Fix what belongs to your files and ignore the rest:\n- ${fixes.join('\n- ')}` : 'This is the first round.'}
+Open the game and play for 30 seconds without errors before you commit. If you need a change in another file, write it in needs_from_others.`,
+    { label: `build ${round}: ${b.key}`, phase: 'Build', schema: BUILT })))
+
+  phase('Play')
+  const played = await parallel(PLAYERS.map((who, i) => () => agent(
+    `You are a player, not a developer. Do not read the code. You are ${who}.
+Serve the current folder on port ${8101 + i}, open it at 390x844 and play for five minutes. Save screenshots at 1, 5, 15, 30 and 60 s in shots/round-${round}-player-${i + 1}/. Stop your server at the end.
+Report each bug with its steps and its screenshot, the most boring moment, and whether you would play again. If you did not see it, say so.`,
+    { label: `player ${round}: ${who.split(':')[0]}`, phase: 'Play', schema: PLAYED })))
+
+  phase('Judge')
+  verdict = await agent(
+    `You decide if this game goes out. You did not build it. Look at the screenshots in shots/ and at these reports.
+Builders: ${JSON.stringify(built.filter(Boolean))}
+Players: ${JSON.stringify(played.filter(Boolean))}
+Score 0 to 10: understood in 5 seconds, feels good, looks finished, wants one more go. Without a screenshot as proof, the score is 0.
+pass is true only if everything is 8 or more. Otherwise give up to five fixes, worst first, each one a single specific change.`,
+    { label: `critic ${round}`, phase: 'Judge', schema: VERDICT })
+  log(`Round ${round}: ${verdict?.pass ? 'pass' : 'back to the builders'}`)
+  if (verdict?.pass) break
+  fixes = verdict?.fixes ?? []
 }
 
-phase('Round 1')
-const r1 = await parallel([
-  ...OWNERS.map(o => () => agent(`${COMMON}\n\nResearch brief to apply:\n${research && research.brief}\n\nYou are the OWNER of «${o.key}». You may edit ONLY: ${o.files}. Other owners work in parallel on the other files — do not touch them; if you need a hook elsewhere, state it in your report. Build: ${o.task}\nSmoke-check (node --check + headless load for 30 s, zero console errors) before committing.`, { label: `build-r1:${o.key}`, phase: 'Round 1', schema: DONE })),
-  () => agent(mpPrompt(), { label: 'build-r1:multiplayer', phase: 'Round 1', schema: MPSCHEMA }),
-  () => playtests(1, 'Test HEAD as it is now (builders are committing in parallel; re-pull HEAD before each run).'),
-])
-const owners1 = r1.slice(0, OWNERS.length).filter(Boolean)
-const mp1 = r1[OWNERS.length]
-const pt1 = (r1[OWNERS.length + 1] || []).filter(Boolean)
-log(`round1 owners ok: ${owners1.length}/${OWNERS.length}, playtesters: ${pt1.length}/3`)
+phase('Deliver')
+const delivery = await agent(
+  `${GAME}\n\nFor this step you may edit any file. Join everything, open the game from start to finish on 360x740 and 1280x720, and fix small breaks.
+Open problems, tell them as they are: ${JSON.stringify(verdict?.fixes ?? [])}
+Write HOW_TO_PLAY.md with the controls and what is still not right. Do not publish anything.`,
+  { label: 'deliver', phase: 'Deliver', schema: BUILT })
 
-phase('Round 2')
-const r2 = await parallel([
-  ...OWNERS.map(o => () => agent(`${COMMON}\n\nROUND 2, owner of «${o.key}» (files you may edit: ${o.files}). Your round-1 result: ${JSON.stringify(owners1.find(x => (x.changed_files || []).some(f => o.files.includes(f.replace(PROJ + '/', '')))) || {})}\nPlaytest findings of round 1 (fix what belongs to YOUR files, ignore the rest):\n${JSON.stringify(pt1)}\nAlso make it MORE addictive and more explosive in your area, and re-verify performance (60 fps target). Commit.`, { label: `build-r2:${o.key}`, phase: 'Round 2', schema: DONE })),
-  () => playtests(2, 'Compare with round 1; verify previous bugs are fixed.'),
-])
-const pt2 = (r2[OWNERS.length] || []).filter(Boolean)
-
-phase('Ship')
-const ship = await agent(`${COMMON}\n\nSHIP. First: put assets/music_src_raw in .gitignore (13 MB raw, never in the APK) and git add assets/music (the 6 mp3 files). Integrate everything now committed (check script load order in index.html: fx.js, weapons.js, roulette.js, meta.js, audio.js, game.js, menu.js; fix wiring bugs). Fix the remaining playtest-round-2 issues that are small: ${JSON.stringify(pt2)}.\nThen: version 1.2 (versionCode 3); run headless QA: menu → run → roulette appears at least once → chest → gacha → stats screen, zero console errors; 4+ screenshots docs/evidence/v3-*.png. Capacitor sync + Gradle: debug APK, release APK and release AAB signed with the upload keystore into dist/mareachispa-v3*.apk/.aab; apksigner verify + aapt dump badging. Check APK size (< 25 MB). Update PROGRESS.md and docs/PLAY_STORE_CHECKLIST.md if anything changed. Return artifact paths and a 5-line changelog.`, { label: 'ship', phase: 'Ship', schema: { type: 'object', properties: { apk: { type: 'string' }, aab: { type: 'string' }, verified: { type: 'boolean' }, size_mb: { type: 'number' }, changelog: { type: 'string' } }, required: ['apk', 'verified'] } })
-
-function mpPrompt() { return `${COMMON}\n\nMULTIPLAYER SERVER. Build and deploy a real-time lobby+co-op server for Marea Chispa: Node.js + the 'ws' package in ${PROJ}/server/ (Dockerfile, package.json, server.js; no secrets in repo). Rooms with a 4-letter code, up to 8 players, same run seed so everyone fights the same waves/roulette/loot at once, 10 Hz state snapshots of each player's position/hp/score, live scoreboard, shared chest drops, ghost avatars of the other players, host-authoritative seed + wave timer, heartbeat and reconnection. Client side: js/net.js and js/lobby.js (window.Lobby.open()) with create/join room UI; connect to wss://<YOUR_SERVER> from a config constant. You may edit index.html only to add the two script tags. Test locally with 3 simulated clients (node scripts) and one headless browser.\nDEPLOY: create a PRIVATE GitHub repo <YOUR_ORG>/<repo> containing ONLY server/ (use the gh CLI, check it is authenticated), then deploy it to our Coolify (MCP tools mcp__coolify__* or the Coolify API; coolify.<YOUR_DOMAIN>) as a Dockerfile application with a domain like marea.<YOUR_DOMAIN> or the <YOUR_DOMAIN> URL Coolify gives, WSS enabled (Traefik). Check server capacity first (coolify list_servers / server_resources): it must not push the host into trouble (cap memory 256 MB). Verify with a wss connection test from outside. If Coolify deployment is not possible, report exactly why and leave the server runnable locally. Put the final SERVER_URL in js/net.js, commit, and rebuild nothing (the ship agent builds the APK later and includes your js files). Return the URL and test evidence.` }
-
-return { ship, multiplayer: mp1, owners1: owners1.map(o => o.summary), playtest2: pt2 }
+return { passed: verdict?.pass ?? false, open_problems: verdict?.fixes ?? [], delivery }
