@@ -94,7 +94,7 @@ Cada uno trae órdenes para copiar y un ejemplo que puedes abrir. El 6 usa la es
 | 6. [De web a APK](docs/es/06-de-web-a-apk.md) | Tu juego en Android | [Escena de voces](examples/voice-scene/) |
 | 7. [Revisión con agentes](docs/es/07-revision-con-agentes.md) | Jugadores y críticos que dicen que no | [Prueba rápida](examples/playtest/) |
 
-También: [el mismo pixel art hecho con GPT, con Gemini y con código](docs/es/comparativa-pixel-art.md), comparado.
+También: [el mismo pixel art hecho con GPT, con Gemini y con código](docs/es/comparativa-pixel-art.md), comparado, y [cómo animamos un dibujo con un esqueleto](docs/es/animar-un-dibujo.md), con los prompts enteros.
 
 Para tráileres y escenas animadas tenemos otro repositorio abierto: [Make Your Own Anime Studio](https://github.com/DoubleN96/make-your-own-anime-studio).
 

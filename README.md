@@ -94,7 +94,7 @@ Each one has commands to copy and an example you can open. Tutorial 6 uses the v
 | 6. [From web to APK](docs/en/06-web-to-apk.md) | Your game on Android | [Voice scene](examples/voice-scene/) |
 | 7. [Agent review](docs/en/07-agent-review.md) | Players and critics who say no | [Smoke test](examples/playtest/) |
 
-Also: [the same pixel art made with GPT, Gemini and code](docs/en/pixel-art-comparison.md), compared.
+Also: [the same pixel art made with GPT, Gemini and code](docs/en/pixel-art-comparison.md), compared, and [how we animate one drawing with a skeleton](docs/en/animate-one-drawing.md), with the full prompts.
 
 For trailers and animated scenes we have another open repository: [Make Your Own Anime Studio](https://github.com/DoubleN96/make-your-own-anime-studio).
 
