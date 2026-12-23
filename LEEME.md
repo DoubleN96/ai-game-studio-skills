@@ -14,6 +14,7 @@ Copia las carpetas de `skills-codex/` a `~/.codex/skills/` (ya llevan el prefijo
 Empieza por brainstorm → quick-design → scope-check → prototype → playtest-report.
 
 ## Qué más hay
+- [Pixel art con GPT, Gemini y código, comparados](docs/es/comparativa-pixel-art.md) ([in English](docs/en/pixel-art-comparison.md)).
 - `workflows/multi-agent-game-build.example.js`: ejemplo anonimizado del workflow multiagente con el que construimos el juego (dueños por ficheros disjuntos + 3 jugadores de prueba + 2 rondas + entrega). Sirve de plantilla para la herramienta Workflow de Claude Code.
 - Skills de vídeo/medios de terceros que usamos (no se redistribuyen aquí, instálalas desde su origen): [HyperFrames](https://github.com/heygen-com/hyperframes), [Remotion](https://github.com/remotion-dev/skills), [Manim](https://github.com/3b1b/manim).
 
