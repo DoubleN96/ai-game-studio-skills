@@ -4,7 +4,7 @@
 
 ![Trozos de nuestros juegos: un pueblo en píxel, un remate con una campana gigante, una cangreja con un faro, gominolas cortadas y una captura de una entre 769.231](docs/img/hero.gif)
 
-**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 79 skills y siete tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
+**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 80 skills y siete tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
 
 Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban y discuten entre ellos.
 
@@ -149,11 +149,11 @@ project-docs/   notas de cada motor que leen las skills (se copia en docs/ de tu
 workflows/      una plantilla multiagente
 ```
 
-Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada.
+Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada, y [`game-music`](claude-code/skills/game-music/SKILL.md), de un motivo de cinco notas a una música que se repite sin corte en el juego.
 
 ## Crédito y licencia
 
-El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
 
 - **Código y textos:** MIT. Mira [LICENSE](LICENSE).
 - **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.

@@ -4,7 +4,7 @@
 
 ![Clips from our games: a pixel art village, a giant bell finisher, a lighthouse crab, sliced gummies and a one in 769,231 catch](docs/img/hero.gif)
 
-**A game studio made of AI agents, and everything we learned using it.** 49 agents, 79 skills and seven step-by-step tutorials, for Claude Code and Codex. Free and open.
+**A game studio made of AI agents, and everything we learned using it.** 49 agents, 80 skills and seven step-by-step tutorials, for Claude Code and Codex. Free and open.
 
 You bring the idea and the taste. The agents design, write code, draw, test and argue with each other.
 
@@ -149,11 +149,11 @@ project-docs/   engine notes the skills read (copy it to docs/ in your game)
 workflows/      a multi-agent template
 ```
 
-New here: [`game-voices`](claude-code/skills/game-voices/SKILL.md), which takes you from the character card to the finished scene.
+New here: [`game-voices`](claude-code/skills/game-voices/SKILL.md), which takes you from the character card to the finished scene, and [`game-music`](claude-code/skills/game-music/SKILL.md), from a five-note motif to music that loops in the game.
 
 ## Credit and licence
 
-The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, the tutorials, the examples and the gallery. If this helps you, give the original a star too.
+The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, `game-music`, the tutorials, the examples and the gallery. If this helps you, give the original a star too.
 
 - **Code and texts:** MIT. See [LICENSE](LICENSE).
 - **Screenshots, characters and portraits:** © Stratoma AI, not MIT. They are here to show the result. Do not use them in your game. Make your own, which is the fun part.
