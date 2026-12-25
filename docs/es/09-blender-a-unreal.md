@@ -10,7 +10,7 @@ Estamos haciendo un juego en un portátil: RTX 4070 de 8 GB y 16 GB de memoria. 
 |---|---|
 | ![Una calle con dos casas sencillas, hierba oscura y rala y el suelo pelado](../img/unreal-street-before.webp) | ![Una calle con una relojería, muros de piedra, tejas, una fuente y adoquines](../img/unreal-street-after.webp) |
 
-El mismo motor y la misma máquina. La segunda imagen es del **editor** de Unreal. Con el juego en marcha todavía se ve más oscura y menos nítida; el porqué está en el apartado 3.
+El mismo motor y la misma máquina. **Todas las imágenes de Unreal de esta página son más claras que el juego**: nuestra herramienta de captura corregía el brillo dos veces. El error es el mismo en todas, así que la comparación vale, pero la calle de verdad es más oscura. Las cambiaremos. En el apartado 3 contamos cómo lo descubrimos.
 
 ## 1. Haz una pieza
 
@@ -76,7 +76,12 @@ Después pusimos el juego en marcha a 1920 x 1080, con la misma cámara quieta y
 
 Las dos caben en los 16,7 ms que permiten 60 fotogramas por segundo. Es una pasada de cada una, y la calle nueva sustituye a las casas viejas, así que no demuestra que la nueva pese menos.
 
-**Al medir salió algo que la foto escondía.** En el juego, Unreal cargaba versiones pequeñas de las texturas: los desconchones desaparecían y la calle quedaba más oscura. Con las texturas completas puede costar más. Saca la prueba del juego en marcha, nunca del editor.
+**Al medir salieron dos cosas que las fotos escondían:**
+
+- En el juego todo era más oscuro. La calle estaba bien: fallaba la herramienta de captura. Comparamos una foto con un fotograma real, punto por punto, y la herramienta corregía el brillo dos veces. Habíamos estado juzgando la luz sobre una imagen falsa.
+- En el juego faltan los desconchones, porque carga versiones pequeñas de las texturas. Eso todavía no está arreglado, y con las texturas completas la calle puede costar más.
+
+Antes de juzgar una luz, compara una foto de tu herramienta con un fotograma del juego en marcha.
 
 ## 4. Si gana lo viejo, quédate con lo viejo
 

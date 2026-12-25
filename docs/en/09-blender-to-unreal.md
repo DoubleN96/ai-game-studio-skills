@@ -10,7 +10,7 @@ We are making a game on a gaming laptop: RTX 4070 with 8 GB, and 16 GB of memory
 |---|---|
 | ![A street with two simple houses, sparse dark grass and bare ground](../img/unreal-street-before.webp) | ![A street with a clockmaker's house, stone walls, roof tiles, a fountain and cobbles](../img/unreal-street-after.webp) |
 
-Same engine and same machine. The second picture comes from the Unreal **editor**. In the running game it is still darker and less sharp, and section 3 says why.
+Same engine and same machine. **All the Unreal pictures on this page are lighter than the game**: our capture tool corrected the brightness twice. The mistake is the same in all of them, so the comparison is fair, but the real street is darker. We will replace them. Section 3 tells how we found out.
 
 ## 1. Make one prop
 
@@ -76,7 +76,12 @@ Then we ran the game at 1920 x 1080, with the same still camera and no fight on 
 
 Both fit in the 16.7 ms that 60 frames per second allow. It is one run of each, and the new street replaces the old houses, so it does not prove that the new one is lighter.
 
-**Measuring found something that the picture hid.** In the game, Unreal was loading small versions of the textures, so the worn plaster disappeared and the street looked darker. With the full textures it may cost more. Take your proof from the running game, never from the editor.
+**Measuring found two things that the pictures hid:**
+
+- In the game everything was darker. The street was fine: our capture tool was wrong. We compared a picture with a real frame, point by point, and the tool was correcting the brightness twice. We had been judging the light on a false picture.
+- The worn patches of plaster are missing in the game. It loads small versions of the textures. That one is not fixed yet, and with the full textures the street may cost more.
+
+Before you judge any light, compare one picture from your tool with one frame of the running game.
 
 ## 4. Keep the old one if it wins
 

@@ -57,7 +57,7 @@ Start from [make_bench.py](../../examples/blender-prop/make_bench.py): it models
 
 ## Phase 6: Prove it
 
-Keep five fixed cameras in the map. Take the same picture before and after, with the milliseconds of each one. Take them **in the running game**, not in the editor: the game may load smaller textures and other light. If you cannot see the improvement, undo it.
+Keep five fixed cameras in the map. Take the same picture before and after, with the milliseconds of each one. Take them **in the running game**, not in the editor: the game may load smaller textures, and a capture tool can change the brightness. Compare one of its pictures with a real frame before you judge the light. If you cannot see the improvement, undo it.
 
 For a **character**, look at a full turn from close, the neck turning to both sides, arms up, walk, run, hit and talk. Go frame by frame: neck, shoulders, hands, mouth, clothes that cut the body, jumps between animations. A still mouth is better than one that moves badly. If the new version loses against the old one, keep the old one.
 
