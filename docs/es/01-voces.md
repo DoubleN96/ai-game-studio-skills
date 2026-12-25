@@ -30,6 +30,23 @@ Empieza por quién es. La voz sale de ahí.
 | Cómo habla | Órdenes cortas. El cariño le sale en forma de comida. |
 | Qué no hace nunca | Llorar delante de la gente. Levantar la voz. |
 
+### Para que se les reconozca sin el nombre
+
+En [nuestra prueba a ciegas](08-revision-de-guion.md#nuestros-números), los lectores reconocían a un personaje solo por sus frases el 91 % de las veces, y a otro, el 40 %. Antes de escribir más diálogo, añade estas líneas a la ficha. Este es Pell, el señor mayor de [nuestra escena de ejemplo](../../examples/dialogue-judge/stuck-lift.txt):
+
+| Línea de la ficha | Pell, 74 años |
+|---|---|
+| Qué quiere siempre | No llegar. |
+| Cómo construye una frase | Larga y educada. La pulla va al final. |
+| Qué evita decir, y qué dice en su lugar | «Me da miedo perder mi casa». Dice que la habitación es muy bonita. |
+| Con qué bromea | Con su edad y con el teatro. Nunca con el miedo del niño. |
+| Cómo cambia cuando dice la verdad | La frase se acorta. |
+| Qué no es | Un abuelo dulce que da consejos. |
+
+Después escribe tres frases que solo pueda decir él y léeselas a alguien sin el nombre.
+
+**No lo arregles con una muletilla.** Saca buena nota en la prueba, y a la tercera vez cansa. La voz sale de lo que esa persona quiere y de lo que rodea para no decirlo.
+
 Ahora pásalo a sonido: edad, acento, altura, textura, ritmo, actitud y grabación. Nos funcionó mejor en inglés:
 
 > Woman, 66 years old, native speaker of Castilian Spanish from central Spain: clear theta for c and z, apical s, raspy j, tapped and trilled r, no English or Latin American traces. Dry, low female alto, around 155 Hz, audibly in her sixties, chest resonance with a faint worn grain. Measured rhythm and decisive downward endings. Quiet authority and dry, practical tenderness, never sugary or witch-like. Natural screen acting, close and calm. Clean dry studio recording, single speaker, no music.
@@ -225,6 +242,35 @@ python3 claude-code/skills/game-voices/scripts/assemble.py escena-abierta.json o
 **El acento no saldrá igual que en la muestra.** Este guion carga el modelo general de Chatterbox. Nosotros cargamos a mano el [paquete de castellano](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es), que es el que da ese acento. En su página están los archivos.
 
 Uses lo que uses, di en el juego que las voces están hechas con IA.
+
+## Una voz de verdad: solo la tuya, o con permiso
+
+También puedes partir de una grabación en vez de inventar la voz. Hay dos casos y no hay un tercero:
+
+1. **Tu propia voz.**
+2. **La de alguien que ha dicho que sí por escrito**, antes de grabar.
+
+Nunca la de otra persona: ni un actor, ni una cantante, ni un amigo «de broma», ni un trozo de internet. Da igual que la herramienta te deje.
+
+El permiso debe decir, con palabras normales:
+
+- quién lo da y quién lo recibe, con fecha y firma;
+- qué grabaciones son, y que un modelo de IA las usará para decir **frases nuevas**;
+- dónde: este juego, su tráiler, otros juegos o no;
+- idiomas, cuánto dura y si se paga;
+- qué no quiere decir, y si escucha las frases antes de que salgan;
+- cómo puede cambiar de opinión, y qué pasa entonces con las grabaciones y los clips.
+
+Esto no es consejo legal. Si hay dinero de por medio, pregunta a un profesional.
+
+Cómo se hace:
+
+1. Graba unos diez segundos limpios en el idioma del juego: habitación tranquila, sin música y con el tono sereno del personaje. El modelo copia también el ánimo y el ruido.
+2. Guárdalo como `voces/<quien>.wav` y usa el paso `speak` del [apartado 6](#con-modelos-abiertos-paso-a-paso). El paso `design` no hace falta.
+3. Haz tres tomas de cada frase. Transcríbelas, tira las que tengan palabras cambiadas y escucha el resto. Que las escuche también el dueño de la voz.
+4. Guarda las grabaciones y el permiso en un sitio privado. **Nunca en el repositorio**, y tampoco entre los archivos del juego.
+
+**Al publicar, dilo.** En el juego y en su página: «voz hecha con IA, con permiso de su dueño». En un vídeo, activa además la etiqueta de contenido con IA de la plataforma. La marca de agua se queda donde está.
 
 ## Que lo haga tu agente
 
