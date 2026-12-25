@@ -16,15 +16,15 @@ The scripts live next to this file, in `scripts/`. They need Python 3, `numpy` a
 
 ## Limits
 
-- Invent the people. Never imitate a real person, an actor or a character from another work, and never clone a recording without that person's written permission.
+- Invent the people. Never imitate a real person, an actor or a character from another work, and never clone a recording without that person's written permission. The user's own voice is fine. Ask to see the permission, and keep it and the recordings out of the repository.
 - Do not spend credits, buy anything or create more voices than agreed. Say what each step uses before you run it.
 - Voice ids and account data stay out of the repository.
-- The game must say that the voices are made with AI. Keep any watermark.
+- The game must say that the voices are made with AI. In a video, turn on the platform's AI label too. Keep any watermark.
 - Commercial use depends on the tool. We found no written confirmation for the Sound plugin of ChatGPT/Codex. Tell the user before they sell, and offer the open route: Qwen3-TTS (Apache-2.0) and Chatterbox (MIT).
 
 ## Phase 1: Card
 
-Look for the characters in `design/` and the existing dialogue. For each speaker, write: who they are, what they hide, how they speak, what they never do. If something is missing, propose it and ask once, with all the characters together.
+Look for the characters in `design/` and the existing dialogue. For each speaker, write: who they are, what they always want, what they hide, how they build a sentence, what they avoid saying and what they say instead, what they never do. No catchphrases. To test whether each one is recognised without the name, use `/dialogue-judge`. If something is missing, propose it and ask once, with all the characters together.
 
 ## Phase 2: Voice description
 

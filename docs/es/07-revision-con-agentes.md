@@ -87,4 +87,4 @@ Sin `</dev/null` se puede quedar esperando para siempre.
 
 Con el estudio: `/playtest-report`, `/balance-check`, `/team-polish`.
 
-Volver al [principio](../../LEEME.md)
+Siguiente: [revisar un guion y sus diálogos](08-revision-de-guion.md)

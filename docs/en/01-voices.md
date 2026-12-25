@@ -30,6 +30,23 @@ Start with who they are. The voice comes from there.
 | How she speaks | Short orders. Kindness comes out as food. |
 | What she never does | Cry in front of people. Raise her voice. |
 
+### So that people recognise them without the name
+
+In [our blind test](08-script-review.md#our-numbers), readers knew one character by the lines alone 91 % of the time, and another only 40 %. Before you write more dialogue, add these lines to the card. This is Pell, the old man in [our example scene](../../examples/dialogue-judge/stuck-lift.txt):
+
+| Line of the card | Pell, 74 |
+|---|---|
+| What he always wants | Not to arrive. |
+| How he builds a sentence | Long and polite. The sting comes at the end. |
+| What he avoids saying, and what he says instead | "I'm afraid of losing my house." He says that the room is very pretty. |
+| What he jokes about | His age and the theatre. Never the boy's fear. |
+| How it changes when he tells the truth | The sentence gets short. |
+| What he is not | A sweet old man who gives advice. |
+
+Then write three lines that only he could say, and read them to somebody without the name.
+
+**Do not fix it with a catchphrase.** It scores well in the test, and people get tired of it the third time. What makes a voice is what the person wants and what they step around.
+
 Now turn it into sound: age, accent, pitch, texture, rhythm, attitude, and the recording.
 
 > Woman, 66 years old, native speaker of Castilian Spanish from central Spain: clear theta for c and z, apical s, raspy j, tapped and trilled r, no English or Latin American traces. Dry, low female alto, around 155 Hz, audibly in her sixties, chest resonance with a faint worn grain. Measured rhythm and decisive downward endings. Quiet authority and dry, practical tenderness, never sugary or witch-like. Natural screen acting, close and calm. Clean dry studio recording, single speaker, no music.
@@ -225,6 +242,35 @@ python3 claude-code/skills/game-voices/scripts/assemble.py open-scene.json out/o
 **The accent will not match our sample.** This script loads the general Chatterbox model. We loaded the [Castilian pack](https://huggingface.co/ResembleAI/Chatterbox-Multilingual-es-es) by hand, and that is what gives that accent. Its page has the files.
 
 Whatever you use, say in the game that the voices are made with AI.
+
+## A real voice: only yours, or with permission
+
+You can also use a recording instead of an invented voice. There are two cases, and no third one:
+
+1. **Your own voice.**
+2. **The voice of somebody who has said yes in writing**, before you record.
+
+Never the voice of anybody else: not an actor, not a singer, not a friend "as a joke", not a clip from the internet. It does not matter that the tool lets you.
+
+The permission should say, in plain words:
+
+- who gives it and who receives it, with the date and a signature;
+- which recordings, and that an AI model will use them to say **new lines**;
+- where: this game, its trailer, other games or not;
+- languages, how long it lasts and whether it is paid;
+- what they do not want to say, and whether they hear the lines before they go out;
+- how to change their mind, and what happens then with the recordings and the clips.
+
+This is not legal advice. If there is money in it, ask a professional.
+
+How to do it:
+
+1. Record about ten clean seconds in the language of the game: a quiet room, no music, the calm tone of the character. The model copies the mood and the noise too.
+2. Save it as `voices/<who>.wav` and use the `speak` step of [section 6](#with-open-models-step-by-step). You do not need `design`.
+3. Make three takes of each line. Transcribe them, throw away those with wrong words and listen to the rest. The owner of the voice listens too.
+4. Keep the recordings and the permission in a private place. **Never in the repository**, and not in the game files either.
+
+**When you publish, say it.** In the game and on its page: "voice made with AI, with the permission of its owner". In a video, turn on the platform's own label for AI content as well. Leave the watermark where it is.
 
 ## Let your agent do it
 
