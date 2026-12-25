@@ -87,4 +87,4 @@ Without `</dev/null` it can wait for ever.
 
 With the studio: `/playtest-report`, `/balance-check`, `/team-polish`.
 
-Back to the [start](../../README.md)
+Next: [review a script and its dialogue](08-script-review.md)
