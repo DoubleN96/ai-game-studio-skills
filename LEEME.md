@@ -4,7 +4,7 @@
 
 ![Trozos de nuestros juegos: un pueblo en píxel, un remate con una campana gigante, una cangreja con un faro, gominolas cortadas y una captura de una entre 769.231](docs/img/hero.gif)
 
-**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 82 skills y ocho tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
+**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 83 skills y nueve tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
 
 Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban y discuten entre ellos.
 
@@ -94,6 +94,7 @@ Cada uno trae órdenes para copiar y un ejemplo que puedes abrir. El 6 usa la es
 | 6. [De web a APK](docs/es/06-de-web-a-apk.md) | Tu juego en Android | [Escena de voces](examples/voice-scene/) |
 | 7. [Revisión con agentes](docs/es/07-revision-con-agentes.md) | Jugadores y críticos que dicen que no | [Prueba rápida](examples/playtest/) |
 | 8. [Revisión de guion](docs/es/08-revision-de-guion.md) | Jueces para la historia y los diálogos, y nuestras propias notas | [Prueba a ciegas](examples/dialogue-judge/) |
+| 9. [De Blender a Unreal](docs/es/09-blender-a-unreal.md) | Una pieza hecha con un guion, medida, y una calle con lo que cuesta de verdad | [Banco de piedra](examples/blender-prop/) |
 
 También: [cómo escribir una historia rara que la gente se crea](docs/es/oficio-de-guion.md), con películas para estudiar, [el mismo pixel art hecho con GPT, con Gemini y con código](docs/es/comparativa-pixel-art.md), comparado, y [cómo animamos un dibujo con un esqueleto](docs/es/animar-un-dibujo.md), con los prompts enteros.
 
@@ -154,7 +155,7 @@ Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva
 
 ## Crédito y licencia
 
-El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `script-judge`, `dialogue-judge`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
 
 - **Código y textos:** MIT. Mira [LICENSE](LICENSE).
 - **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.
