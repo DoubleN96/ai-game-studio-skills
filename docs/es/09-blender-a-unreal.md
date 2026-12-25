@@ -10,7 +10,7 @@ Estamos haciendo un juego en un portátil: RTX 4070 de 8 GB y 16 GB de memoria. 
 |---|---|
 | ![Una calle con dos casas sencillas, hierba oscura y rala y el suelo pelado](../img/unreal-street-before.webp) | ![Una calle con una relojería, muros de piedra, tejas, una fuente y adoquines](../img/unreal-street-after.webp) |
 
-El mismo motor y la misma máquina. **Todas las imágenes de Unreal de esta página son más claras que el juego**: nuestra herramienta de captura corregía el brillo dos veces. El error es el mismo en todas, así que la comparación vale, pero la calle de verdad es más oscura. Las cambiaremos. En el apartado 3 contamos cómo lo descubrimos.
+El mismo motor y la misma máquina. Estas dos son fotogramas del juego en marcha, sin retocar. Nuestras primeras fotos eran mucho más claras, y eran falsas. En el apartado 3 contamos cómo lo descubrimos.
 
 ## 1. Haz una pieza
 
@@ -79,13 +79,13 @@ Las dos caben en los 16,7 ms que permiten 60 fotogramas por segundo. Es una pasa
 **Al medir salieron dos cosas que las fotos escondían:**
 
 - En el juego todo era más oscuro. La calle estaba bien: fallaba la herramienta de captura. Comparamos una foto con un fotograma real, punto por punto, y la herramienta corregía el brillo dos veces. Habíamos estado juzgando la luz sobre una imagen falsa.
-- En el juego faltan los desconchones, porque carga versiones pequeñas de las texturas. Eso todavía no está arreglado, y con las texturas completas la calle puede costar más.
+- En el juego faltaban los desconchones, porque cargaba versiones pequeñas de las texturas. Ya carga las completas, y hay que volver a medir la calle, porque puede costar más.
 
 Antes de juzgar una luz, compara una foto de tu herramienta con un fotograma del juego en marcha.
 
 ## 4. Si gana lo viejo, quédate con lo viejo
 
-Ese mismo día rehicimos también al protagonista en Blender.
+Ese mismo día rehicimos también al protagonista en Blender. Estas dos fotos todavía son de la herramienta que lo aclaraba todo.
 
 | Nos quedamos con este | Descartamos este |
 |---|---|
@@ -97,6 +97,7 @@ Pon las dos versiones en el mismo motor y elige mirando, no por el trabajo que h
 
 ## 5. Lo que sigue mal
 
+- **Las fachadas y el protagonista están demasiado oscuros.** Con el brillo de verdad, el sol bajo los deja en sombra.
 - **La calle es un decorado.** Las casas están en fila y miran a la cámara. Una tendría que girarse y otra adelantarse.
 - **Las ventanas encendidas son un amarillo plano.** Detrás del cristal tiene que haber una habitación.
 - **La hierba son pinchos oscuros sobre el suelo pelado.** Tiene que cubrir la tierra, tomar su color en la base y dejar pasar la luz.

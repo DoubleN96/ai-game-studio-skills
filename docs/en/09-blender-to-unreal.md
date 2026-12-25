@@ -10,7 +10,7 @@ We are making a game on a gaming laptop: RTX 4070 with 8 GB, and 16 GB of memory
 |---|---|
 | ![A street with two simple houses, sparse dark grass and bare ground](../img/unreal-street-before.webp) | ![A street with a clockmaker's house, stone walls, roof tiles, a fountain and cobbles](../img/unreal-street-after.webp) |
 
-Same engine and same machine. **All the Unreal pictures on this page are lighter than the game**: our capture tool corrected the brightness twice. The mistake is the same in all of them, so the comparison is fair, but the real street is darker. We will replace them. Section 3 tells how we found out.
+Same engine and same machine. These two are frames of the running game, not touched up. Our first pictures were much lighter, and they were wrong. Section 3 tells how we found out.
 
 ## 1. Make one prop
 
@@ -79,13 +79,13 @@ Both fit in the 16.7 ms that 60 frames per second allow. It is one run of each, 
 **Measuring found two things that the pictures hid:**
 
 - In the game everything was darker. The street was fine: our capture tool was wrong. We compared a picture with a real frame, point by point, and the tool was correcting the brightness twice. We had been judging the light on a false picture.
-- The worn patches of plaster are missing in the game. It loads small versions of the textures. That one is not fixed yet, and with the full textures the street may cost more.
+- The worn patches of plaster were missing in the game. It was loading small versions of the textures. Now it loads the full ones, and we have to measure the street again, because it may cost more.
 
 Before you judge any light, compare one picture from your tool with one frame of the running game.
 
 ## 4. Keep the old one if it wins
 
-The same day we also made the hero again in Blender.
+The same day we also made the hero again in Blender. These two pictures still come from the tool that made everything too light.
 
 | We kept this one | We threw this one away |
 |---|---|
@@ -97,6 +97,7 @@ Put both versions in the same engine and choose with your eyes, not by how much 
 
 ## 5. What still looks wrong
 
+- **The front of the houses and the hero are too dark.** With the true brightness, the low sun leaves them in shadow.
 - **The street is a stage set.** The houses stand in a row and face the camera. One should turn and another should step forward.
 - **The lit windows are flat yellow.** There must be a room behind the glass.
 - **The grass is dark spikes on bare ground.** It has to cover the soil, take its colour at the base and let the light through.
