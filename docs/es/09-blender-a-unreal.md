@@ -97,7 +97,7 @@ Pon las dos versiones en el mismo motor y elige mirando, no por el trabajo que h
 
 ## 5. Mira la animación en grande y después mídela
 
-Tres días después teníamos una escena: nuestro relojero corre calle abajo con una llave gigante mientras su vecina le tira una zapatilla.
+Unos días después teníamos una escena: nuestro relojero corre calle abajo con una llave gigante mientras su vecina le tira una zapatilla.
 
 ![El protagonista corre con la llave separada del cuerpo y su vecina, enfadada, corre detrás](../img/unreal-chase.webp)
 

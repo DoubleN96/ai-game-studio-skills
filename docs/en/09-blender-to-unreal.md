@@ -97,7 +97,7 @@ Put both versions in the same engine and choose with your eyes, not by how much 
 
 ## 5. Look at the animation large, then measure it
 
-Three days later we had a scene: our clock repairer runs down the street with a giant key while his neighbour throws a slipper at him.
+A few days later we had a scene: our clock repairer runs down the street with a giant key while his neighbour throws a slipper at him.
 
 ![The hero runs with the key held away from his body, and his angry neighbour runs behind him](../img/unreal-chase.webp)
 
