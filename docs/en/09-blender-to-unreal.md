@@ -95,7 +95,30 @@ The new one has 339,045 triangles, inflated shoulders and stiff hands. It lost. 
 
 Put both versions in the same engine and choose with your eyes, not by how much work each one took.
 
-## 5. What still looks wrong
+## 5. Look at the animation large, then measure it
+
+Three days later we had a scene: our clock repairer runs down the street with a giant key while his neighbour throws a slipper at him.
+
+![The hero runs with the key held away from his body, and his angry neighbour runs behind him](../img/unreal-chase.webp)
+
+The first version was approved by two agents, and it was wrong: **the key went through his neck while he ran**. One agent had looked at the face. The other had looked at a sheet of small pictures, where it could not be seen. A person saw it at once, watching the video.
+
+When we looked again, large and frame by frame, there was more. The backpack floated behind his back. When he looked over his shoulder, a hole opened between neck and shirt. When he braked, the key went into his thigh.
+
+Now a program measures the distance between the key and the body in every frame, and fails if they touch. We ran it first on the rejected version, to be sure that it failed. Then on the new one: 3,371 frames of video and 2,522 of play, with no contact. In the video, the key is never closer than 25 cm to his neck.
+
+```text
+Animation review of <scene>.
+1. Open the frames at full size, one by one where something moves fast. No contact sheets.
+2. For each frame: neck, hands, mouth, what they carry, clothes, and what is behind.
+3. Write a check that measures the distance between <object> and the body in every
+   frame of the video and of a real game. Run it first on the bad version: it must fail.
+4. Tell me what the check cannot see.
+```
+
+The last line matters. The check knows nothing about faces: in this same scene, the neighbour's arm crosses her face for a moment, and only looking finds that.
+
+## 6. What still looked wrong on the first day
 
 - **The front of the houses and the hero are too dark.** With the true brightness, the low sun leaves them in shadow.
 - **The street is a stage set.** The houses stand in a row and face the camera. One should turn and another should step forward.

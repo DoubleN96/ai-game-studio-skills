@@ -95,7 +95,31 @@ El nuevo tiene 339.045 triángulos, los hombros hinchados y las manos rígidas. 
 
 Pon las dos versiones en el mismo motor y elige mirando, no por el trabajo que ha dado cada una.
 
-## 5. Lo que sigue mal
+## 5. Mira la animación en grande y después mídela
+
+Tres días después teníamos una escena: nuestro relojero corre calle abajo con una llave gigante mientras su vecina le tira una zapatilla.
+
+![El protagonista corre con la llave separada del cuerpo y su vecina, enfadada, corre detrás](../img/unreal-chase.webp)
+
+Dos agentes dieron por buena la primera versión, y estaba mal: **la llave le atravesaba el cuello al correr**. Uno se había fijado en la cara. El otro miró una lámina de fotos pequeñas, donde no se veía. Una persona lo vio enseguida, viendo el vídeo.
+
+Al repasarla en grande y fotograma a fotograma salió más. La mochila flotaba detrás de la espalda. Al mirar atrás se abría un hueco entre el cuello y la camiseta. Al frenar, la llave se le metía en el muslo.
+
+Ahora un programa mide en cada fotograma la distancia entre la llave y el cuerpo, y da fallo si se tocan. Primero lo pasamos por la versión rechazada, para asegurarnos de que fallaba. Después, por la nueva: 3.371 fotogramas de vídeo y 2.522 de juego, sin ningún contacto. En el vídeo, la llave nunca pasa a menos de 25 cm del cuello.
+
+```text
+Revisa la animación de <escena>.
+1. Abre los fotogramas a tamaño completo, uno a uno donde algo se mueva deprisa.
+   Nada de láminas con fotos pequeñas.
+2. En cada uno: cuello, manos, boca, lo que lleva encima, la ropa y lo que hay detrás.
+3. Escribe una comprobación que mida la distancia entre <objeto> y el cuerpo en cada
+   fotograma del vídeo y de una partida real. Pásala antes por la versión mala: debe fallar.
+4. Dime qué no puede ver esa comprobación.
+```
+
+La última línea importa. La comprobación no sabe nada de caras: en esta misma escena, el brazo de la vecina le cruza la cara un instante, y eso solo se encuentra mirando.
+
+## 6. Lo que seguía mal el primer día
 
 - **Las fachadas y el protagonista están demasiado oscuros.** Con el brillo de verdad, el sol bajo los deja en sombra.
 - **La calle es un decorado.** Las casas están en fila y miran a la cámara. Una tendría que girarse y otra adelantarse.
