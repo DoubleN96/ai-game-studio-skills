@@ -59,7 +59,7 @@ Start from [make_bench.py](../../../examples/blender-prop/make_bench.py): it mod
 
 Keep five fixed cameras in the map. Take the same picture before and after, with the milliseconds of each one. Take them **in the running game**, not in the editor: the game may load smaller textures, and a capture tool can change the brightness. Compare one of its pictures with a real frame before you judge the light. If you cannot see the improvement, undo it.
 
-For a **character**, look at a full turn from close, the neck turning to both sides, arms up, walk, run, hit and talk. Go frame by frame: neck, shoulders, hands, mouth, clothes that cut the body, jumps between animations. A still mouth is better than one that moves badly. If the new version loses against the old one, keep the old one.
+For a **character**, look at a full turn from close, the neck turning to both sides, arms up, walk, run, hit and talk. Go frame by frame, at full size and never on a sheet of small pictures: neck, shoulders, hands, mouth, clothes that cut the body, jumps between animations. **What they carry must not go through them**: measure the distance between the object and the body in every frame, and run that check on a bad version first to see it fail. A still mouth is better than one that moves badly. If the new version loses against the old one, keep the old one.
 
 After two failed repairs of the same thing, go back to the last good copy and ask for something smaller.
 
