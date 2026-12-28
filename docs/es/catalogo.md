@@ -1,0 +1,222 @@
+# Catálogo en español
+
+[English: la descripción de cada fichero](../../claude-code/docs/skills-reference.md) · [Buscar en la web](https://doublen96.github.io/ai-game-studio-skills/catalogo.html)
+
+Una línea por pieza. La web la une con el fichero de cada skill, agente y género. Si añades una skill y no la pones aquí, saldrá con su descripción en inglés y `docs/build.py` te avisará.
+
+## Skills
+
+- `adopt`: Revisa si los documentos que ya tenías sirven y te da un plan para ponerlos al día.
+- `animate-2d`: Convierte un dibujo aprobado en todas sus animaciones y rehace solo el fotograma roto.
+- `architecture-decision`: Apunta una decisión técnica: por qué se tomó, qué otras había y qué trae.
+- `architecture-review`: Comprueba que cada regla del diseño tenga su decisión técnica y que no se contradigan.
+- `art-bible`: Escribe contigo la guía de arte antes de producir nada.
+- `asset-audit`: Busca piezas perdidas, mal nombradas o demasiado pesadas.
+- `asset-spec`: Describe cada pieza de arte y escribe el texto para generarla.
+- `balance-check`: Encuentra números que se disparan, estrategias que ganan siempre y economías rotas.
+- `blender-to-unreal`: Hace decorado con guiones de Blender y lo lleva a Unreal midiendo cada paso.
+- `brainstorm`: Te ayuda a encontrar y elegir la idea del juego.
+- `bug-report`: Escribe un fallo con sus pasos para repetirlo y su gravedad.
+- `bug-triage`: Ordena los fallos abiertos: qué va primero y qué se repite.
+- `changelog`: Nombre antiguo de /write-changelog.
+- `code-art-2d`: Dibuja arte 2D con código cuando no hay generador de imágenes.
+- `code-review`: Revisa la arquitectura y la claridad del código escrito.
+- `consistency-check`: Busca contradicciones entre los documentos de diseño.
+- `content-audit`: Compara lo que se prometió con lo que está hecho.
+- `create-architecture`: Escribe el plano técnico antes que el código.
+- `create-control-manifest`: Resume en una hoja lo que el código debe y no debe hacer.
+- `create-epics`: Parte el diseño en bloques grandes de trabajo.
+- `create-stories`: Parte un bloque en tareas que se pueden comprobar.
+- `cut`: Propone qué quitar y qué pulir para acabar el juego. Tú eliges cada recorte.
+- `day-one-patch`: Prepara el parche del primer día, con pruebas y vuelta atrás.
+- `design-review`: Revisa un documento de diseño antes de programarlo.
+- `design-system`: Escribe contigo el diseño de un sistema, apartado por apartado.
+- `dev-story`: Programa una tarea, con sus pruebas.
+- `dialogue-judge`: Juzga si los personajes hablan como personas y si se reconocen sin el nombre.
+- `estimate`: Calcula el esfuerzo de una tarea y dice cuánto se fía del cálculo.
+- `game-music`: Va de un motivo de cinco notas a una música que se repite sin costura.
+- `game-story`: Convierte una idea pequeña en un guion con giros preparados y escenas.
+- `game-voices`: Da voz a los personajes: ficha, tomas, mezcla y subtítulos.
+- `gate-check`: Dice si puedes pasar de fase y qué te lo impide.
+- `help`: Nombre antiguo de /next-step.
+- `hotfix`: Arregla una emergencia sin perder el rastro de lo que se hizo.
+- `jrpg-art`: Lleva a un personaje y un lugar desde la idea hasta una pantalla que se lee en el móvil.
+- `launch-checklist`: Repasa todo antes de lanzar: código, tienda, comunidad y aspectos legales.
+- `localize`: Prepara los textos para traducirlos y revisa cada idioma.
+- `map-2d`: Planea y construye mapas 2D con capas, choques y vista previa jugable.
+- `map-systems`: Divide la idea en sistemas y decide el orden.
+- `milestone-review`: Mira cómo va una entrega y si conviene seguir.
+- `next-step`: Te dice un solo paso: el siguiente.
+- `onboard`: Escribe la bienvenida para alguien que se une al proyecto.
+- `patch-notes`: Cuenta los cambios en el idioma de quien juega.
+- `perf-profile`: Encuentra qué va lento y qué arreglar primero.
+- `playable-2d`: Empaqueta un minijuego entero en un solo HTML.
+- `playtest-report`: Ordena lo que viste cuando otros jugaron.
+- `project-settings`: Enseña y cambia los ajustes del proyecto.
+- `project-stage-detect`: Averigua en qué fase está el proyecto y qué falta.
+- `propagate-design-change`: Busca qué decisiones se quedan viejas cuando cambias una regla.
+- `prototype`: Hace unas preguntas y construye un juego que se abre en el navegador.
+- `qa-plan`: Decide qué probar y cómo en cada tanda de trabajo.
+- `quick-design`: Escribe el diseño breve de un cambio pequeño.
+- `regression-suite`: Comprueba que los fallos arreglados tengan una prueba que los vigile.
+- `release-checklist`: Lista lo que falta para poder publicar.
+- `retrospective`: Mira qué fue bien y qué cambiar en la próxima vuelta.
+- `reverse-document`: Escribe los documentos que faltan leyendo el código.
+- `review-all-gdds`: Lee todo el diseño junto y busca choques y excesos.
+- `scope-check`: Avisa si el proyecto ha crecido más de lo planeado.
+- `script-judge`: Puntúa un guion con ocho criterios y citas literales.
+- `security-audit`: Busca trampas posibles, partidas manipulables y datos expuestos.
+- `settings`: Nombre antiguo de /project-settings.
+- `setup-engine`: Elige el motor y fija su versión.
+- `skill-improve`: Mejora una skill probando antes y después.
+- `skill-test`: Comprueba que una skill esté bien formada y haga lo que dice.
+- `smoke-check`: Prueba lo imprescindible antes de pasar a las pruebas largas.
+- `soak-test`: Prepara una prueba larga para cazar fallos que tardan en salir.
+- `sprint-plan`: Planea la próxima tanda de trabajo.
+- `sprint-status`: Cuenta en pocas líneas cómo va la tanda.
+- `sprite-2d`: Hace personajes, objetos y efectos 2D desde un dibujo aprobado.
+- `start`: Te recibe y te lleva al camino que te conviene.
+- `story-done`: Cierra una tarea después de comprobarla punto por punto.
+- `story-readiness`: Mira si una tarea está lista para empezar.
+- `team-audio`: Reúne al equipo de sonido.
+- `team-combat`: Reúne al equipo de combate, del diseño a la prueba.
+- `team-level`: Reúne al equipo de niveles para hacer una zona completa.
+- `team-live-ops`: Reúne al equipo de temporadas y eventos.
+- `team-narrative`: Reúne al equipo de historia y mundo.
+- `team-polish`: Reúne al equipo que pule y acelera.
+- `team-qa`: Reúne al equipo de pruebas para un ciclo entero.
+- `team-release`: Reúne al equipo que publica.
+- `team-ui`: Reúne al equipo de menús y pantallas.
+- `tech-debt`: Lleva la cuenta de lo que se dejó a medias en el código.
+- `test-evidence-review`: Mira si las pruebas prueban algo de verdad.
+- `test-flakiness`: Caza las pruebas que a veces pasan y a veces no.
+- `test-helpers`: Escribe utilidades para hacer pruebas en tu motor.
+- `test-setup`: Monta las pruebas automáticas del proyecto.
+- `ux-design`: Diseña contigo una pantalla, un recorrido o los marcadores.
+- `ux-review`: Revisa ese diseño, también para quien no ve o no oye bien.
+- `vertical-slice`: Hace un trozo corto y acabado para saber si el juego entero es posible.
+- `write-changelog`: Escribe la lista de cambios a partir del historial.
+
+## Agentes
+
+- `accessibility-specialist`: Cuida que pueda jugar todo el mundo: mandos, contraste, textos.
+- `ai-programmer`: Programa cómo piensan y se mueven los enemigos y vecinos.
+- `analytics-engineer`: Decide qué medir y cómo leerlo.
+- `art-director`: Guarda el estilo visual.
+- `audio-director`: Guarda el estilo de la música y el sonido.
+- `community-manager`: Habla con quien juega y recoge lo que dice.
+- `creative-director`: Tiene la última palabra sobre qué juego es este.
+- `devops-engineer`: Se ocupa de compilar, probar y desplegar.
+- `economy-designer`: Ajusta precios, premios y botines.
+- `engine-programmer`: Trabaja en las tripas: dibujo, física y memoria.
+- `game-designer`: Diseña las reglas y el bucle principal.
+- `gameplay-programmer`: Convierte las reglas en algo que se juega.
+- `godot-csharp-specialist`: Escribe C# en Godot.
+- `godot-gdextension-specialist`: Une Godot con código nativo.
+- `godot-gdscript-specialist`: Escribe GDScript limpio.
+- `godot-shader-specialist`: Hace los efectos visuales de Godot.
+- `godot-specialist`: Decide cómo se hacen las cosas en Godot.
+- `lead-programmer`: Ordena el código y reparte el trabajo.
+- `level-designer`: Diseña el espacio, el ritmo y los encuentros.
+- `live-ops-designer`: Piensa los eventos después del lanzamiento.
+- `localization-lead`: Prepara el juego para otros idiomas.
+- `narrative-director`: Lleva la historia y el tono de los diálogos.
+- `network-programmer`: Hace que varias personas jueguen a la vez.
+- `performance-analyst`: Mide qué va lento.
+- `producer`: Vigila el plan, el tamaño y los riesgos.
+- `prototyper`: Construye deprisa para saber si algo divierte.
+- `qa-lead`: Decide qué se prueba y qué se puede publicar.
+- `qa-tester`: Prueba y escribe los fallos.
+- `release-manager`: Lleva el juego hasta la tienda.
+- `security-engineer`: Protege partidas, datos y servidores.
+- `sound-designer`: Define cada efecto de sonido.
+- `systems-designer`: Escribe las fórmulas de cada sistema.
+- `technical-artist`: Une el arte con el motor.
+- `technical-director`: Toma las grandes decisiones técnicas.
+- `tools-programmer`: Hace herramientas para el propio equipo.
+- `ue-blueprint-specialist`: Mantiene legibles los Blueprints de Unreal.
+- `ue-gas-specialist`: Monta habilidades y efectos en Unreal.
+- `ue-replication-specialist`: Lleva Unreal al juego en red.
+- `ue-umg-specialist`: Hace las pantallas de Unreal.
+- `ui-programmer`: Programa menús, inventarios y marcadores.
+- `unity-addressables-specialist`: Carga y descarga piezas en Unity.
+- `unity-dots-specialist`: Mueve muchísimas cosas a la vez en Unity.
+- `unity-shader-specialist`: Hace los efectos visuales de Unity.
+- `unity-specialist`: Decide cómo se hacen las cosas en Unity.
+- `unity-ui-specialist`: Hace las pantallas de Unity.
+- `unreal-specialist`: Decide cómo se hacen las cosas en Unreal.
+- `ux-designer`: Diseña cómo se usa cada pantalla.
+- `world-builder`: Inventa pueblos, costumbres y reglas del mundo.
+- `writer`: Escribe diálogos, objetos y carteles.
+
+## Géneros
+
+- `action-adventure`: Aventura de acción
+- `action-roguelite`: Acción por partidas
+- `action-rpg`: RPG de acción
+- `arcade-classic`: Arcade clásico
+- `arcade-sports`: Deportes arcade
+- `async-multiplayer`: Multijugador por turnos a distancia
+- `auto-battler`: Batallas automáticas
+- `battle-royale`: Battle royale
+- `beat-em-up`: Yo contra el barrio
+- `board-and-abstract`: Tablero y abstractos
+- `card-battler`: Duelo de cartas
+- `character-action`: Acción con estilo
+- `city-builder`: Construir ciudades
+- `colony-sim`: Colonias
+- `competitive-multiplayer`: Multijugador competitivo
+- `co-op`: Cooperativo
+- `cozy-cleanup`: Limpiar con calma
+- `creature-collector`: Coleccionar criaturas
+- `detective`: Detectives
+- `dungeon-crawler`: Mazmorras
+- `endless-runner`: Carrera sin fin
+- `extraction`: Entrar y salir con botín
+- `factory-automation`: Fábricas
+- `falling-block-puzzle`: Bloques que caen
+- `farming-life-sim`: Granja y vida
+- `fighting`: Lucha
+- `first-person-shooter`: Disparos en primera persona
+- `fishing`: Pesca
+- `flight`: Vuelo
+- `grid-puzzle`: Puzle de casillas
+- `hidden-object`: Objetos ocultos
+- `idle-incremental`: Incremental
+- `level-maker`: Crear niveles
+- `logic-puzzle`: Lógica
+- `management-tycoon`: Gestión de negocios
+- `metroidvania`: Metroidvania
+- `mining`: Minería
+- `mmo`: Mundo compartido
+- `moba`: MOBA
+- `parkour`: Parkour
+- `party-game`: Juegos de fiesta
+- `pet-raising`: Cuidar mascotas
+- `physics-puzzle`: Puzle de física
+- `platformer`: Plataformas
+- `point-and-click`: Aventura gráfica
+- `puzzle-platformer`: Plataformas con puzles
+- `racing`: Carreras
+- `real-time-strategy`: Estrategia en tiempo real
+- `rhythm`: Ritmo
+- `roguelike-deckbuilder`: Mazos por partidas
+- `sailing`: Navegar
+- `sandbox`: Caja de arena
+- `shoot-em-up`: Naves y disparos
+- `skate-and-surf`: Patinar y surfear
+- `soulslike`: Combate exigente
+- `stealth`: Sigilo
+- `survival-crafting`: Sobrevivir y fabricar
+- `survival-horror`: Terror y supervivencia
+- `survivors-like`: Contra la horda
+- `tactical-rpg`: RPG táctico
+- `tower-defense`: Defensa de torres
+- `traditional-roguelike`: Roguelike clásico
+- `trivia-quiz`: Preguntas
+- `turn-based-jrpg`: JRPG por turnos
+- `turn-based-strategy`: Estrategia por turnos
+- `twin-stick-shooter`: Disparos con dos palancas
+- `visual-novel`: Novela visual
+- `walking-sim`: Pasear y descubrir
+- `word-game`: Palabras

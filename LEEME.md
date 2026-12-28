@@ -1,10 +1,10 @@
 # AI Game Studio Skills
 
-[English](README.md) · [Juega a nuestros juegos](https://stratomai.com/juegos) · [Galería](GALLERY.md) · [Tutoriales](#tutoriales)
+[English](README.md) · **[La web](https://doublen96.github.io/ai-game-studio-skills/)** · [Juega a nuestros juegos](https://stratomai.com/juegos) · [Galería](GALLERY.md) · [Tutoriales](#tutoriales)
 
 ![Trozos de nuestros juegos: un pueblo en píxel, un remate con una campana gigante, una cangreja con un faro, gominolas cortadas y una captura de una entre 769.231](docs/img/hero.gif)
 
-**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 85 skills y once tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
+**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 90 skills y once tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
 
 Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban y discuten entre ellos.
 
@@ -18,6 +18,10 @@ Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban 
 </p>
 
 Pulsa uno y juega. Van en el navegador y sin registro. [Mira todas las capturas](GALLERY.md).
+
+## Juega con las ideas
+
+[La web de este repositorio](https://doublen96.github.io/ai-game-studio-skills/) es un manual de instrucciones que se juega. Tiene doce mecánicas con un interruptor para notar la diferencia, 40 juegos y películas para estudiar, cómo hacemos el arte y el guion, y un buscador de skills y agentes.
 
 ## Escúchalo: cuatro personajes y una cena
 
@@ -146,20 +150,22 @@ La mayor parte del código la escribieron Codex y Claude Code. Las personas elig
 ```text
 claude-code/    agentes, skills, reglas, hooks, guiones y guías (se copia en .claude/)
 skills-codex/   las mismas skills para Codex, con el prefijo gamestudio-
-docs/           tutoriales en inglés y en español
+docs/           tutoriales en inglés y en español, y la web (python3 docs/build.py la rehace)
 examples/       cosas pequeñas que funcionan
 gallery/        capturas
 project-docs/   notas de cada motor que leen las skills (se copia en docs/ de tu juego)
 workflows/      una plantilla multiagente
 ```
 
-Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada, y [`game-music`](claude-code/skills/game-music/SKILL.md), de un motivo de cinco notas a una música que se repite sin corte en el juego. Para la historia, [`game-story`](claude-code/skills/game-story/SKILL.md) va de una idea pequeña al plan y las primeras escenas, [`script-judge`](claude-code/skills/script-judge/SKILL.md) la puntúa con pruebas y [`dialogue-judge`](claude-code/skills/dialogue-judge/SKILL.md) comprueba si se reconoce a cada personaje sin ver su nombre.
+Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada, y [`game-music`](claude-code/skills/game-music/SKILL.md), de un motivo de cinco notas a una música que se repite sin corte en el juego. Para la historia, [`game-story`](claude-code/skills/game-story/SKILL.md) va de una idea pequeña al plan y las primeras escenas, [`script-judge`](claude-code/skills/script-judge/SKILL.md) la puntúa con pruebas y [`dialogue-judge`](claude-code/skills/dialogue-judge/SKILL.md) comprueba si se reconoce a cada personaje sin ver su nombre. Para decorados en 3D, [`blender-to-unreal`](claude-code/skills/blender-to-unreal/SKILL.md) va del plano a un nivel medido.
 
 Para el arte, [`jrpg-art`](claude-code/skills/jrpg-art/SKILL.md) va de tres direcciones a una pantalla terminada, con un programa que mide y cinco jueces que miran.
 
+Para producir en 2D, cinco skills llevan el arte hasta el juego: [`sprite-2d`](claude-code/skills/sprite-2d/SKILL.md) (personajes, objetos, iconos y efectos a partir de un dibujo aprobado), [`animate-2d`](claude-code/skills/animate-2d/SKILL.md) (un clip por acción, y se rehace solo el fotograma roto), [`map-2d`](claude-code/skills/map-2d/SKILL.md) (mapas y escenas con colisiones y una prueba jugable), [`playable-2d`](claude-code/skills/playable-2d/SKILL.md) (un minijuego en un solo HTML) y [`code-art-2d`](claude-code/skills/code-art-2d/SKILL.md) (dibujos con código cuando no hay generador de imágenes). Valen con cualquier generador: mira [`2d-image-generation.md`](claude-code/docs/2d-image-generation.md), en inglés.
+
 ## Crédito y licencia
 
-El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Si te sirve, dale también una estrella al original.
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Las cinco skills de producción 2D adaptan el método de [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de **0x0funky** (MIT); mira [NOTICE.md](NOTICE.md). Si te sirven, dales también una estrella a los originales.
 
 - **Código y textos:** MIT. Mira [LICENSE](LICENSE).
 - **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.
