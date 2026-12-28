@@ -4,7 +4,7 @@
 
 ![Clips from our games: a pixel art village, a giant bell finisher, a lighthouse crab, sliced gummies and a one in 769,231 catch](docs/img/hero.gif)
 
-**A game studio made of AI agents, and everything we learned using it.** 49 agents, 83 skills and nine step-by-step tutorials, for Claude Code and Codex. Free and open.
+**A game studio made of AI agents, and everything we learned using it.** 49 agents, 85 skills and eleven step-by-step tutorials, for Claude Code and Codex. Free and open.
 
 You bring the idea and the taste. The agents design, write code, draw, test and argue with each other.
 
@@ -95,6 +95,7 @@ Each one has commands to copy and an example you can open. Tutorial 6 uses the v
 | 7. [Agent review](docs/en/07-agent-review.md) | Players and critics who say no | [Smoke test](examples/playtest/) |
 | 8. [Script review](docs/en/08-script-review.md) | Judges for the story and the dialogue, and our own scores | [Blind test](examples/dialogue-judge/) |
 | 9. [Blender to Unreal](docs/en/09-blender-to-unreal.md) | One prop made by a script, measured, and a street with its real cost | [Stone bench](examples/blender-prop/) |
+| 10. [From idea to scene](docs/en/10-from-idea-to-scene.md) | The plan of a story, a twist with its clues checked, and a scene | [Left Luggage](examples/game-story/left-luggage.md) and [The New Woman](examples/game-story/the-new-woman.md) |
 | 11. [The art of a JRPG](docs/en/11-jrpg-art.md) | One character and one place, from the idea to a screen that reads on a phone | [Pictures to measure](docs/en/11-jrpg-art.md#3-the-character) |
 
 Also: [how to write a strange story that people believe](docs/en/writing-craft.md), with films to study, [the same pixel art made with GPT, Gemini and code](docs/en/pixel-art-comparison.md), compared, and [how we animate one drawing with a skeleton](docs/en/animate-one-drawing.md), with the full prompts.
@@ -152,13 +153,13 @@ project-docs/   engine notes the skills read (copy it to docs/ in your game)
 workflows/      a multi-agent template
 ```
 
-New here: [`game-voices`](claude-code/skills/game-voices/SKILL.md), which takes you from the character card to the finished scene, and [`game-music`](claude-code/skills/game-music/SKILL.md), from a five-note motif to music that loops in the game. For the story, [`script-judge`](claude-code/skills/script-judge/SKILL.md) scores it with proof, and [`dialogue-judge`](claude-code/skills/dialogue-judge/SKILL.md) tests if each character can be recognised without the name. For 3D scenery, [`blender-to-unreal`](claude-code/skills/blender-to-unreal/SKILL.md) goes from the plan to a measured level.
+New here: [`game-voices`](claude-code/skills/game-voices/SKILL.md), which takes you from the character card to the finished scene, and [`game-music`](claude-code/skills/game-music/SKILL.md), from a five-note motif to music that loops in the game. For the story, [`game-story`](claude-code/skills/game-story/SKILL.md) goes from a small idea to a plan and its first scenes, [`script-judge`](claude-code/skills/script-judge/SKILL.md) scores it with proof, and [`dialogue-judge`](claude-code/skills/dialogue-judge/SKILL.md) tests if each character can be recognised without the name. For 3D scenery, [`blender-to-unreal`](claude-code/skills/blender-to-unreal/SKILL.md) goes from the plan to a measured level.
 
 For the art, [`jrpg-art`](claude-code/skills/jrpg-art/SKILL.md) goes from three directions to a finished screen, with a program that measures and five judges who look.
 
 ## Credit and licence
 
-The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, `game-music`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, the tutorials, the examples and the gallery. If this helps you, give the original a star too.
+The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, the tutorials, the examples and the gallery. If this helps you, give the original a star too.
 
 - **Code and texts:** MIT. See [LICENSE](LICENSE).
 - **Screenshots, characters and portraits:** © Stratoma AI, not MIT. They are here to show the result. Do not use them in your game. Make your own, which is the fun part.

@@ -103,6 +103,6 @@ Nunca hemos puntuado dos veces el mismo texto, así que no sabemos cuánto de un
 
 No se ríe, no se aburre y no llora. Encuentra una escena vacía y dos personajes con la misma voz. Para saber si la historia le importa a alguien, siéntate al lado de una persona y mírale la cara.
 
-Antes de juzgar, escribe: la [guía de oficio](oficio-de-guion.md) tiene las siete ideas que miramos en cada capítulo.
+Antes de juzgar, escribe: la [guía de oficio](oficio-de-guion.md) tiene las siete ideas que miramos en cada capítulo. Si solo tienes una idea, [empieza por el tutorial 10](10-de-idea-a-escena.md).
 
 Volver al [principio](../../LEEME.md)

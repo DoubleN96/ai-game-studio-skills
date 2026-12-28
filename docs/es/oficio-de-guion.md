@@ -101,4 +101,4 @@ Dos reglas para trabajar con un agente:
 - **No le pidas «una escena al estilo de» nadie.** Pide la técnica: «el jugador sabe algo que el personaje no sabe, y nadie lo menciona».
 - **No le des guiones que no son tuyos.** No te hacen falta para aprender a esperar dos segundos más.
 
-Ahora escribe un capítulo y [que lo juzguen](08-revision-de-guion.md).
+¿Aún no tienes historia? [De una idea pequeña a una escena](10-de-idea-a-escena.md). Si la tienes, escribe un capítulo y [que lo juzguen](08-revision-de-guion.md).

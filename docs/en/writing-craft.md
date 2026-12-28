@@ -101,4 +101,4 @@ Two rules when you work with an agent:
 - **Do not ask for "a scene in the style of" somebody.** Ask for the technique: "the player knows something the character does not, and nobody mentions it".
 - **Do not feed it scripts that are not yours.** You do not need them to learn to wait two seconds more.
 
-Now write a chapter and [have it judged](08-script-review.md).
+No story yet? [From a small idea to a scene](10-from-idea-to-scene.md). If you have one, write a chapter and [have it judged](08-script-review.md).
