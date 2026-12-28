@@ -95,6 +95,7 @@ Cada uno trae órdenes para copiar y un ejemplo que puedes abrir. El 6 usa la es
 | 7. [Revisión con agentes](docs/es/07-revision-con-agentes.md) | Jugadores y críticos que dicen que no | [Prueba rápida](examples/playtest/) |
 | 8. [Revisión de guion](docs/es/08-revision-de-guion.md) | Jueces para la historia y los diálogos, y nuestras propias notas | [Prueba a ciegas](examples/dialogue-judge/) |
 | 9. [De Blender a Unreal](docs/es/09-blender-a-unreal.md) | Una pieza hecha con un guion, medida, y una calle con lo que cuesta de verdad | [Banco de piedra](examples/blender-prop/) |
+| 11. [El arte de un JRPG](docs/es/11-arte-jrpg.md) | Un personaje y un lugar, de la idea a una pantalla que se lee en el móvil | [Imágenes para medir](docs/es/11-arte-jrpg.md#3-el-personaje) |
 
 También: [cómo escribir una historia rara que la gente se crea](docs/es/oficio-de-guion.md), con películas para estudiar, [el mismo pixel art hecho con GPT, con Gemini y con código](docs/es/comparativa-pixel-art.md), comparado, y [cómo animamos un dibujo con un esqueleto](docs/es/animar-un-dibujo.md), con los prompts enteros.
 
@@ -152,6 +153,8 @@ workflows/      una plantilla multiagente
 ```
 
 Lo nuevo: [`game-voices`](claude-code/skills/game-voices/SKILL.md), que te lleva de la ficha del personaje a la escena terminada, y [`game-music`](claude-code/skills/game-music/SKILL.md), de un motivo de cinco notas a una música que se repite sin corte en el juego. Para la historia, [`script-judge`](claude-code/skills/script-judge/SKILL.md) la puntúa con pruebas y [`dialogue-judge`](claude-code/skills/dialogue-judge/SKILL.md) comprueba si se reconoce a cada personaje sin ver su nombre.
+
+Para el arte, [`jrpg-art`](claude-code/skills/jrpg-art/SKILL.md) va de tres direcciones a una pantalla terminada, con un programa que mide y cinco jueces que miran.
 
 ## Crédito y licencia
 
