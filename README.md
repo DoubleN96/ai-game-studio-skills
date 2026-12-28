@@ -1,6 +1,6 @@
 # AI Game Studio Skills
 
-[Español](LEEME.md) · [Play our games](https://stratomai.com/en/games) · [Gallery](GALLERY.md) · [Tutorials](#tutorials)
+[Español](LEEME.md) · **[The web](https://doublen96.github.io/ai-game-studio-skills/en/)** · [Play our games](https://stratomai.com/en/games) · [Gallery](GALLERY.md) · [Tutorials](#tutorials)
 
 ![Clips from our games: a pixel art village, a giant bell finisher, a lighthouse crab, sliced gummies and a one in 769,231 catch](docs/img/hero.gif)
 
@@ -18,6 +18,10 @@ You bring the idea and the taste. The agents design, write code, draw, test and 
 </p>
 
 Click one and play. They run in the browser, with no sign-up. [See all the screenshots](GALLERY.md).
+
+## Play the ideas
+
+[The web of this repository](https://doublen96.github.io/ai-game-studio-skills/en/) is an instruction booklet you can play. It has twelve mechanics with a switch to feel the difference, 40 games and films to study, how we make art and stories, and a search for every skill and agent.
 
 ## Hear it: four characters, one dinner
 
@@ -146,7 +150,7 @@ Most of the code was written by Codex and Claude Code. People chose the ideas, p
 ```text
 claude-code/    agents, skills, rules, hooks, scripts and guides (copy it to .claude/)
 skills-codex/   the same skills for Codex, with the prefix gamestudio-
-docs/           tutorials in English and Spanish
+docs/           tutorials in English and Spanish, and the web (python3 docs/build.py makes it again)
 examples/       small things that run
 gallery/        screenshots
 project-docs/   engine notes the skills read (copy it to docs/ in your game)

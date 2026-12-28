@@ -10,7 +10,8 @@ model: sonnet
 # Sprite 2D
 
 > Method ported from [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)
-> by 0x0funky (MIT). See [`/NOTICE.md`](../../../NOTICE.md).
+> by 0x0funky (MIT). See [NOTICE.md](https://github.com/DoubleN96/ai-game-studio-skills/blob/main/NOTICE.md).
+> The original's Python scripts are not included here. The agent does those steps with its own code (Pillow, FFmpeg), or you install the original.
 
 Make the smallest asset bundle the game needs, at its real display size, camera and
 style. Game logic (collision, damage, timing) stays independent of the art.

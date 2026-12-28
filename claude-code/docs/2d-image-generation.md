@@ -6,7 +6,7 @@ itself comes from an image (or image-to-video) generator you supply. This doc is
 the one place that names the requirement, so each skill stays agnostic.
 
 > Method ported from [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)
-> by 0x0funky (MIT). See [`/NOTICE.md`](../../NOTICE.md).
+> by 0x0funky (MIT). See [NOTICE.md](https://github.com/DoubleN96/ai-game-studio-skills/blob/main/NOTICE.md).
 
 ## What each host needs
 

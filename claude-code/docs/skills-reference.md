@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-75 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+90 slash commands, three of them old names, organized by phase. Type `/` in Claude Code to access any of them.
 
 > **Renamed in 1.3.0:** `/help` is now `/next-step`, `/settings` is now
 > `/project-settings` and `/changelog` is now `/write-changelog`, because other
@@ -36,6 +36,33 @@
 | `/art-bible` | Guided, section-by-section Art Bible authoring — creates visual identity spec before asset production begins |
 | `/asset-spec` | Generate per-asset visual specifications and AI generation prompts from GDDs, level docs, or character profiles |
 | `/asset-audit` | Audit assets for naming conventions, file size budgets, and pipeline compliance |
+| `/jrpg-art` | Art direction for a JRPG: three directions, fixed rules, characters, places and combat, with a program that measures and five judges |
+
+## 2D & 3D Production
+
+| Command | Purpose |
+|---------|---------|
+| `/sprite-2d` | Characters, props, icons and FX from one approved master still, cut and exported for the engine |
+| `/animate-2d` | Turn an approved master into all its animations, one clip per action, and re-make only the broken frame |
+| `/map-2d` | Plan and build 2D maps and scenes, with collision and a playable preview |
+| `/playable-2d` | Put finished art into a minigame in one HTML file |
+| `/code-art-2d` | Draw 2D art with code, when you ask for it or there is no image generator |
+| `/blender-to-unreal` | Build scenery with Blender scripts and take it to Unreal, measuring each step |
+
+## Story & Dialogue
+
+| Command | Purpose |
+|---------|---------|
+| `/game-story` | From a small idea to a plan and its first scenes, with twists whose clues are checked |
+| `/script-judge` | Score a script scene by scene, with literal quotes as proof |
+| `/dialogue-judge` | Judge conversations, and test if each character is recognised without the name |
+
+## Voices & Music
+
+| Command | Purpose |
+|---------|---------|
+| `/game-voices` | From the character card to a finished scene with voices and subtitles |
+| `/game-music` | From a five-note motif to music that loops in the game |
 
 ## UX & Interface Design
 

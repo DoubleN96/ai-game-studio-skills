@@ -117,7 +117,7 @@ Put them in `design/art/rules.md`, on one page. Judges will read it.
 ## Phase 5: Combat and effects
 
 - **Who hits whom**, in one still picture and in grey. The contact drawing has the longest line of the body.
-- **The answer starts on the same drawing as the contact.** Face and body, not only a white flash.
+- **The answer starts on the same drawing as the contact.** Face and body, not only a white flash. Never more than three flashes in a second ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)).
 - **Fewer things at once.** Sparks leave from the point where the weapon touches. The number does not cover the face.
 - **The camera** comes closer to what matters and goes back. It does not turn for decoration.
 - **Flashes:** no more than three in one second, a switch for them and for the shake, and `prefers-reduced-motion` respected.
@@ -127,7 +127,7 @@ Put them in `design/art/rules.md`, on one page. Judges will read it.
 
 - One main colour and one shape that repeats, taken from the world. The important thing is lighter; the rest steps back.
 - Interface at full resolution, even if the world is drawn smaller.
-- Letters: check accents and every language. On a phone, start from 16 px for reading and 44 px for anything you touch.
+- Letters: check accents and every language. On a phone, start from 16 px for reading (our choice) and 44 px for anything you touch ([WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html)).
 - A box never covers the person who is talking.
 - Style last. First somebody finds "save" in three seconds.
 
