@@ -10,7 +10,8 @@ model: sonnet
 # Code Art 2D
 
 > Method ported from [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)
-> by 0x0funky (MIT). See [`/NOTICE.md`](../../../NOTICE.md).
+> by 0x0funky (MIT). See [NOTICE.md](https://github.com/DoubleN96/ai-game-studio-skills/blob/main/NOTICE.md).
+> The original's Python scripts are not included here. The agent does those steps with its own code (Pillow, FFmpeg), or you install the original.
 
 You write the art as text (a pixel spec, portable SVG, a rig, an FX spec, a
 material, a layout or a parallax spec); code renders, checks and packages it. No

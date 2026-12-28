@@ -22,7 +22,8 @@ NEEDS = {'scenes': ['who', 'wants', 'obstacle'], 'twists': ['scene'],
          'clues': ['twist', 'scene', 'innocent reason', 'payoff'], 'facts': []}
 ADVISED = {'scenes': ['learns', 'uses'], 'twists': [], 'clues': ['channel', 'path'], 'facts': ['known by']}
 SPEECH = re.compile(r'^\s*([^\W\d_][^:\[\]*]{0,30}?)\s*:\s+(\S.*)$')  # the same as in blind_test.py
-EMPTY = {'', '-', '–', '—', '?', '...', '…', 'tbd', 'todo', 'none', 'nothing', 'nobody'}
+CHOICE = re.compile(r'^\s*(\*)\s+(.+)')
+EMPTY = {'', '-', '–', '—', '?', '...', '…', 'tbd', 'todo', 'none', 'nothing', 'nobody', 'nada', 'nadie', 'ninguno', 'ninguna'}
 
 
 def clean(cell):
@@ -161,8 +162,8 @@ def check(story):
 
 
 def boxes(text):
-    """-> the lines of dialogue over 80 characters: (line, who, length)"""
-    said = ((n, SPEECH.match(row)) for n, row in enumerate(text.splitlines(), 1))
+    """-> the lines of dialogue and the choices (* text) over 80 characters: (line, who, length)"""
+    said = ((n, SPEECH.match(row) or CHOICE.match(row)) for n, row in enumerate(text.splitlines(), 1))
     return [(n, m[1], len(m[2].strip())) for n, m in said if m and len(m[2].strip()) > 80]
 
 
@@ -237,7 +238,7 @@ def selftest():
         '| - | LUIS: f1 |', '| - | LUIS: f1 | LUIS: f1 |').replace('| ANA: f1 | - |', '| ANA: f1 | - | - |').replace('ANA: f1, LUIS: f1 |', 'ANA: f1, LUIS: f1 | - |')
     assert run(forgets)[0] == ['scene s3: LUIS uses f1 after forgetting it in s1'], run(forgets)
     assert run(forgets.replace('| ANA: f1 | - | - |', '| ANA: f1, LUIS: f1 | - | - |')) == ([], [])
-    assert boxes('ANA: ' + 'a' * 80 + '\n[Plan: ' + 'a' * 90 + ']\nLUIS: ' + 'a' * 81) == [(3, 'LUIS', 81)]
+    assert boxes('ANA: ' + 'a' * 80 + '\n[Plan: ' + 'a' * 90 + ']\nLUIS: ' + 'a' * 81 + '\n* ' + 'a' * 90) == [(3, 'LUIS', 81), (4, '*', 90)]
     again = json.loads(json.dumps(read_markdown(GOOD)[0]))
     again['scenes'][2]['uses'] = ['ANA: f1', 'LUIS: f1']
     assert check(again) == ([], [])
