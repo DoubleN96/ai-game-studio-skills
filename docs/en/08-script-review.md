@@ -101,6 +101,6 @@ We have never scored the same text twice, so we do not know how much of a tenth 
 
 It does not laugh, get bored or cry. It finds an empty scene and two characters with the same voice. To know if the story matters to somebody, sit next to a person and watch their face.
 
-Before you judge, write: [the craft guide](writing-craft.md) has the seven ideas we check in every chapter.
+Before you judge, write: [the craft guide](writing-craft.md) has the seven ideas we check in every chapter. If you only have an idea, [start with tutorial 10](10-from-idea-to-scene.md).
 
 Back to the [start](../../README.md)

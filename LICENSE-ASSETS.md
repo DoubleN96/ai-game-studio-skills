@@ -6,6 +6,8 @@ The MIT licence in [LICENSE](LICENSE) covers the code and the texts. It does **n
 - `examples/voice-scene/`: portraits, backdrop, dialogue and voice samples.
 - `examples/pixel-character/bell-ringer-attack-sheet.webp` and `examples/hit-feel/bell-ringer.png`.
 
+The drawings `docs/img/story-*` are made with code for tutorial 10, and are MIT like the code.
+
 They come from our games and are here to show the result. We do not give permission to reuse them. Make your own.
 
 The voices are samples **made with AI**, not recordings of people:
