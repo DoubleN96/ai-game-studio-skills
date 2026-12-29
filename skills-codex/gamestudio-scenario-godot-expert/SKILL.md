@@ -4,7 +4,7 @@ description: "Use when an agent drives Godot 4.7 on macOS or Windows for any tas
 license: MIT
 ---
 
-> Imported from [scenario-skills](https://github.com/scenario-labs/skills/tree/97d5988ceb54d6d29fce919bb1e3b199cd93c7f8/skills/game-engines/godot/scenario-godot-expert) at `97d5988` (MIT, see [LICENSE](LICENSE)). Guide only: its scripts, toolkit and Scenario MCP are not included; scripts it names are in the original. House rule: no paid service, no install and no publishing without the owner's yes.
+> Imported from [scenario-skills](https://github.com/scenario-labs/skills/tree/97d5988ceb54d6d29fce919bb1e3b199cd93c7f8/skills/game-engines/godot/scenario-godot-expert) at `97d5988` (MIT, see [LICENSE](LICENSE)). Guide only: its scripts, toolkit and Scenario MCP are not included; scripts it names are in the original. House rule: no paid service, no install and no publishing without the owner's yes. No MCP server is included or configured: do not install, clone, build or enable one mentioned below without the owner's yes.
 
 
 # Godot expert (technical director and agent protocol)
