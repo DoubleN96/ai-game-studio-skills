@@ -46,10 +46,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### pixelfx (optional, referenced only)
+### pixelfx
 
-agent-sprite-forge's hi-bit FX route can call
-[pixelfx](https://github.com/patch-gg/pixelfx) (MIT, by Patch), a separate
-project the user clones. Our `sprite-2d` skill mentions it as an optional,
-code-drawn FX route; no pixelfx code is included here. If you render with it,
-keep its `CREDITS.txt` beside the frames and credit pixelfx in your game.
+Our `sprite-2d` skill mentions [pixelfx](https://github.com/patch-gg/pixelfx) (MIT, by Patch) as an optional FX route, and the `pixelfx` skill is its skill text, pinned. None of its library code or fonts is included. If you render with it, keep its `CREDITS.txt` beside the frames and credit pixelfx in your game.
+
+## Imported skills (pinned commits)
+
+Copies of skill folders from these projects. What was left out or changed is noted at the top of each `SKILL.md`; the exact origin of each one is in [SOURCES.md](SOURCES.md). Each folder has its `LICENSE`. The `skills-codex` copies carry the same notices.
+
+| Project | Author | Licence |
+|---|---|---|
+| [game-juice](https://github.com/m4bwav/game-juice) | Mark Rogers | MIT |
+| [sfxwright](https://github.com/m4bwav/sfxwright) | Mark Rogers | MIT |
+| [blender-skills](https://github.com/EL4CTEO/blender-skills) | EL4CTEO | MIT |
+| [scenario-labs/skills](https://github.com/scenario-labs/skills) | Scenario Inc. | MIT |
+| [indie-game-marketing-skills](https://github.com/GarrettPetersen/indie-game-marketing-skills) | GarrettPetersen | MIT |
+| [threejs-complete-set-of-skill](https://github.com/linegel/threejs-complete-set-of-skill) | Three.js WebGPU Skill Pack contributors | ISC |
+| [pixelfx](https://github.com/patch-gg/pixelfx) | Patch, Hugo Duprez | MIT |
+| [codixel](https://github.com/mankidev/codixel) | mankidev | MIT |

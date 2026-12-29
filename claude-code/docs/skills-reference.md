@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-90 slash commands, three of them old names, organized by phase. Type `/` in Claude Code to access any of them.
+159 slash commands, three of them old names, organized by phase. Type `/` in Claude Code to access any of them.
 
 > **Renamed in 1.3.0:** `/help` is now `/next-step`, `/settings` is now
 > `/project-settings` and `/changelog` is now `/write-changelog`, because other
@@ -63,6 +63,110 @@
 |---------|---------|
 | `/game-voices` | From the character card to a finished scene with voices and subtitles |
 | `/game-music` | From a five-note motif to music that loops in the game |
+
+## Game Feel & Sound
+
+| Command | Purpose |
+|---------|---------|
+| `/juice-principles` | Game feel principles that hold in any medium, with starting values |
+| `/juice-scan` | Audit a game's code for feel and write a prioritised report |
+| `/juice-apply` | Implement one of those suggestions behind a toggle |
+| `/sfxwright` | Plan, make, check and document sound effects, with the licence of each file |
+
+## Blender
+
+| Command | Purpose |
+|---------|---------|
+| `/blender-core` | Run Blender from the agent, find the right tool and plan a whole asset |
+| `/blender-scene-setup` | Set up a scene with the right units, frame rate and colour |
+| `/blender-hardsurface-modeling` | Model hard-surface objects |
+| `/blender-sculpting` | Sculpt organic shapes |
+| `/blender-retopology-uv` | Rebuild clean topology and unwrap UVs |
+| `/blender-pbr-materials` | Build PBR materials with believable values |
+| `/blender-texture-baking` | Bake detail into textures |
+| `/blender-geometry-nodes` | Build procedural tools with geometry nodes |
+| `/blender-environment-kits` | Modular kits, terrain and scattering for levels |
+| `/blender-character-rigging` | Rig characters and check how they deform |
+| `/blender-facial-shapekeys` | Facial shape keys |
+| `/blender-clothing` | Make garments that fit a character |
+| `/blender-hair-grooming` | Groom hair and fur |
+| `/blender-animation` | Animate, retarget and check loops |
+| `/blender-simulation` | Cloth, fluid, smoke and rigid-body simulation |
+| `/blender-weather-fx` | Rain, snow and weather on surfaces |
+| `/blender-lighting-lookdev` | Light and judge the look of an asset |
+| `/blender-camera-framing` | Frame shots and move the camera |
+| `/blender-rendering` | Set up and run renders |
+| `/blender-compositing` | Composite render passes |
+| `/blender-video-editing` | Edit video in Blender |
+| `/blender-stylized-npr` | Toon and painted looks |
+| `/blender-gaussian-splats` | Work with Gaussian splats |
+| `/blender-game-optimization` | Measure meshes and make levels of detail |
+| `/blender-export-pipelines` | Export to game engines and check the result |
+| `/blender-asset-qa` | Check an asset before it ships |
+| `/blender-pipeline-automation` | Batch and automate Blender jobs |
+| `/blender-addon-development` | Write and check Blender add-ons |
+
+## Godot Guides
+
+| Command | Purpose |
+|---------|---------|
+| `/scenario-godot-expert` | Entry point of the Godot guides: traps of version 4 and the review loop |
+| `/scenario-godot-architecture` | Project structure, scenes and data |
+| `/scenario-godot-gameplay` | Gameplay systems |
+| `/scenario-godot-2d` | 2D controllers, tiles and cameras |
+| `/scenario-godot-3d-world` | 3D levels and worlds |
+| `/scenario-godot-animation` | Animation players, trees and blending |
+| `/scenario-godot-shaders` | Shaders |
+| `/scenario-godot-rendering-lighting` | Rendering and lighting |
+| `/scenario-godot-vfx` | Particles and effects |
+| `/scenario-godot-audio` | Music, sound effects and buses |
+| `/scenario-godot-ui` | Menus and on-screen information |
+| `/scenario-godot-multiplayer` | Multiplayer |
+| `/scenario-godot-performance-export` | Performance and exporting the game |
+| `/scenario-godot-pipeline-automation` | Headless runs and automation |
+
+## Roblox Guides
+
+| Command | Purpose |
+|---------|---------|
+| `/scenario-roblox-expert` | Entry point of the Roblox guides: current traps and the review loop |
+| `/scenario-roblox-architecture` | Structure of a Roblox experience |
+| `/scenario-roblox-luau` | Luau code |
+| `/scenario-roblox-gameplay` | Gameplay systems |
+| `/scenario-roblox-networking` | Server, client and remotes |
+| `/scenario-roblox-data` | Saving player data |
+| `/scenario-roblox-ui` | Interface |
+| `/scenario-roblox-animation` | Animation |
+| `/scenario-roblox-environment` | Maps, terrain and lighting |
+| `/scenario-roblox-assets` | Importing and organising assets |
+| `/scenario-roblox-vfx-audio` | Effects and sound |
+| `/scenario-roblox-performance` | Performance |
+| `/scenario-roblox-monetization` | Selling inside the game without losing or doubling purchases |
+| `/scenario-roblox-tooling` | Tools, tests and publishing setup |
+
+## Three.js Scenery
+
+| Command | Purpose |
+|---------|---------|
+| `/threejs-water-optics` | Water near the coast and in pools |
+| `/threejs-sky-atmosphere-and-haze` | Sky, atmosphere and haze |
+| `/threejs-scalable-real-time-shadows` | Real-time shadows at large scale |
+| `/threejs-visual-validation` | Prove with captures that the image does what it claims |
+
+## Trailer & Steam
+
+| Command | Purpose |
+|---------|---------|
+| `/review-game-trailer` | Plan or audit a game trailer |
+| `/audit-steam-store-page` | Audit a Steam store page |
+| `/optimize-steam-tags` | Choose and order Steam tags |
+
+## Pixel Art Tools
+
+| Command | Purpose |
+|---------|---------|
+| `/pixelfx` | Pixel art effects in code with the pixelfx library |
+| `/codixel` | Pixel art from a reference image, checked step by step |
 
 ## UX & Interface Design
 

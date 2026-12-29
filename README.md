@@ -4,7 +4,7 @@
 
 ![Clips from our games: a pixel art village, a giant bell finisher, a lighthouse crab, sliced gummies and a one in 769,231 catch](docs/img/hero.gif)
 
-**A game studio made of AI agents, and everything we learned using it.** 49 agents, 90 skills and eleven step-by-step tutorials, for Claude Code and Codex. Free and open.
+**A game studio made of AI agents, and everything we learned using it.** 49 agents, 159 skills and eleven step-by-step tutorials, for Claude Code and Codex. Free and open.
 
 You bring the idea and the taste. The agents design, write code, draw, test and argue with each other.
 
@@ -176,11 +176,13 @@ New here: [`game-voices`](claude-code/skills/game-voices/SKILL.md), which takes 
 
 For the art, [`jrpg-art`](claude-code/skills/jrpg-art/SKILL.md) goes from three directions to a finished screen, with a program that measures and five judges who look.
 
+Also here, from other authors: game feel (`juice-scan`, `juice-apply`), sound effects (`sfxwright`), 28 `blender-*` skills, guides for Godot and Roblox (`scenario-*`), water, sky and shadows in `threejs-*`, trailer and Steam page reviews, and two pixel art skills. Every skill description takes some context, so delete the folders you do not need.
+
 For 2D production, five skills take art all the way into a game: [`sprite-2d`](claude-code/skills/sprite-2d/SKILL.md) (characters, props, icons and FX from one approved master still), [`animate-2d`](claude-code/skills/animate-2d/SKILL.md) (one clip per action, with QA that re-makes only the broken frame), [`map-2d`](claude-code/skills/map-2d/SKILL.md) (maps and scenes with collision, motion and a playable preview), [`playable-2d`](claude-code/skills/playable-2d/SKILL.md) (a minigame packaged in a single HTML) and [`code-art-2d`](claude-code/skills/code-art-2d/SKILL.md) (code-drawn art when no image tool is available). They are agnostic about the image generator — see [`claude-code/docs/2d-image-generation.md`](claude-code/docs/2d-image-generation.md).
 
 ## Credit and licence
 
-The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, the tutorials, the examples and the gallery. The 2D production skills (`sprite-2d`, `animate-2d`, `map-2d`, `playable-2d`, `code-art-2d`) are a method port of [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) by **0x0funky** (MIT); see [NOTICE.md](NOTICE.md). The origin of each skill is in [SOURCES.md](SOURCES.md). If these help you, give the originals a star too.
+The studio is the work of **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). We added the Codex version, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, the tutorials, the examples and the gallery. The 2D production skills (`sprite-2d`, `animate-2d`, `map-2d`, `playable-2d`, `code-art-2d`) are a method port of [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) by **0x0funky** (MIT); see [NOTICE.md](NOTICE.md). The origin of each skill is in [SOURCES.md](SOURCES.md). We also include reviewed copies, pinned to a commit, of: [game-juice](https://github.com/m4bwav/game-juice) (Mark Rogers, MIT), [sfxwright](https://github.com/m4bwav/sfxwright) (Mark Rogers, MIT), [blender-skills](https://github.com/EL4CTEO/blender-skills) (EL4CTEO, MIT), [scenario-labs/skills](https://github.com/scenario-labs/skills) (Scenario Inc., MIT), [indie-game-marketing-skills](https://github.com/GarrettPetersen/indie-game-marketing-skills) (GarrettPetersen, MIT), [threejs-complete-set-of-skill](https://github.com/linegel/threejs-complete-set-of-skill) (Three.js WebGPU Skill Pack contributors, ISC), [pixelfx](https://github.com/patch-gg/pixelfx) (Patch, Hugo Duprez, MIT), [codixel](https://github.com/mankidev/codixel) (mankidev, MIT). Each folder keeps its licence. If these help you, give the originals a star too.
 
 - **Code and texts:** MIT. See [LICENSE](LICENSE).
 - **Screenshots, characters and portraits:** © Stratoma AI, not MIT. They are here to show the result. Do not use them in your game. Make your own, which is the fun part.

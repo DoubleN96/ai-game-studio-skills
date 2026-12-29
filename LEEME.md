@@ -4,7 +4,7 @@
 
 ![Trozos de nuestros juegos: un pueblo en píxel, un remate con una campana gigante, una cangreja con un faro, gominolas cortadas y una captura de una entre 769.231](docs/img/hero.gif)
 
-**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 90 skills y once tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
+**Un estudio de videojuegos hecho de agentes de IA, y todo lo que hemos aprendido usándolo.** 49 agentes, 159 skills y once tutoriales paso a paso, para Claude Code y Codex. Gratis y abierto.
 
 Tú pones la idea y el gusto. Los agentes diseñan, programan, dibujan, prueban y discuten entre ellos.
 
@@ -178,9 +178,11 @@ Para el arte, [`jrpg-art`](claude-code/skills/jrpg-art/SKILL.md) va de tres dire
 
 Para producir en 2D, cinco skills llevan el arte hasta el juego: [`sprite-2d`](claude-code/skills/sprite-2d/SKILL.md) (personajes, objetos, iconos y efectos a partir de un dibujo aprobado), [`animate-2d`](claude-code/skills/animate-2d/SKILL.md) (un clip por acción, y se rehace solo el fotograma roto), [`map-2d`](claude-code/skills/map-2d/SKILL.md) (mapas y escenas con colisiones y una prueba jugable), [`playable-2d`](claude-code/skills/playable-2d/SKILL.md) (un minijuego en un solo HTML) y [`code-art-2d`](claude-code/skills/code-art-2d/SKILL.md) (dibujos con código cuando no hay generador de imágenes). Valen con cualquier generador: mira [`2d-image-generation.md`](claude-code/docs/2d-image-generation.md), en inglés.
 
+De otros autores también hay: sensación de impacto (`juice-scan`, `juice-apply`), efectos de sonido (`sfxwright`), 28 skills `blender-*`, guías de Godot y Roblox (`scenario-*`), agua, cielo y sombras en `threejs-*`, revisión de tráiler y de la ficha de Steam, y dos skills de píxel. Cada descripción ocupa algo de contexto: borra las carpetas que no necesites.
+
 ## Crédito y licencia
 
-El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Las cinco skills de producción 2D adaptan el método de [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de **0x0funky** (MIT); mira [NOTICE.md](NOTICE.md). El origen de cada skill está en [SOURCES.md](SOURCES.md). Si te sirven, dales también una estrella a los originales.
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Las cinco skills de producción 2D adaptan el método de [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de **0x0funky** (MIT); mira [NOTICE.md](NOTICE.md). El origen de cada skill está en [SOURCES.md](SOURCES.md). También incluimos copias revisadas, fijadas a un commit, de: [game-juice](https://github.com/m4bwav/game-juice) (Mark Rogers, MIT), [sfxwright](https://github.com/m4bwav/sfxwright) (Mark Rogers, MIT), [blender-skills](https://github.com/EL4CTEO/blender-skills) (EL4CTEO, MIT), [scenario-labs/skills](https://github.com/scenario-labs/skills) (Scenario Inc., MIT), [indie-game-marketing-skills](https://github.com/GarrettPetersen/indie-game-marketing-skills) (GarrettPetersen, MIT), [threejs-complete-set-of-skill](https://github.com/linegel/threejs-complete-set-of-skill) (Three.js WebGPU Skill Pack contributors, ISC), [pixelfx](https://github.com/patch-gg/pixelfx) (Patch, Hugo Duprez, MIT), [codixel](https://github.com/mankidev/codixel) (mankidev, MIT). Cada carpeta conserva su licencia. Si te sirven, dales también una estrella a los originales.
 
 - **Código y textos:** MIT. Mira [LICENSE](LICENSE).
 - **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.
