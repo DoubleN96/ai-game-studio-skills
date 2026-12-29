@@ -84,6 +84,21 @@ Para algo más grande, sigue este orden: `/brainstorm` → `/quick-design` → `
 
 Los archivos de Claude Code traen hooks, que son guiones pequeños que se ejecutan solos, y una lista de órdenes permitidas. Echa un ojo a `claude-code/hooks/` y a `claude-code/settings.json` antes de instalarlos, como con cualquier herramienta. Si tu proyecto ya tiene una carpeta `.claude`, copia con cuidado: estos archivos pueden sustituir a los tuyos.
 
+## Tenerlo al día
+
+En la carpeta de este repositorio:
+
+```bash
+git pull
+bash tools/update.sh /ruta/a/mi-juego
+```
+
+Te enseña lo que cambia y pregunta antes de copiar. No pisa los archivos que hayas tocado ni borra los antiguos. El guion habla en inglés: contesta `y` para copiar.
+
+Es una copia y no un plugin de Claude Code a propósito: casi todas las skills necesitan los guiones y las guías dentro de la carpeta `.claude` de tu proyecto, y un plugin no los pone ahí.
+
+De dónde viene cada skill está en [SOURCES.md](SOURCES.md) (en inglés). Una vez a la semana, una [GitHub Action](.github/workflows/sources.yml) mira los originales y abre una incidencia si han cambiado. No integra nada sola: son instrucciones que ejecutan agentes, así que antes las lee una persona.
+
 ## Tutoriales
 
 Cada uno trae órdenes para copiar y un ejemplo que puedes abrir. El 6 usa la escena de voces. Instala antes las [herramientas](#herramientas-para-los-tutoriales).
@@ -165,7 +180,7 @@ Para producir en 2D, cinco skills llevan el arte hasta el juego: [`sprite-2d`](c
 
 ## Crédito y licencia
 
-El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Las cinco skills de producción 2D adaptan el método de [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de **0x0funky** (MIT); mira [NOTICE.md](NOTICE.md). Si te sirven, dales también una estrella a los originales.
+El estudio es obra de **[Donchitos](https://github.com/Donchitos/Claude-Code-Game-Studios)** (MIT). Nosotros añadimos la versión para Codex, `game-voices`, `game-music`, `game-story`, `jrpg-art`, `script-judge`, `dialogue-judge`, `blender-to-unreal`, los tutoriales, los ejemplos y la galería. Las cinco skills de producción 2D adaptan el método de [agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge), de **0x0funky** (MIT); mira [NOTICE.md](NOTICE.md). El origen de cada skill está en [SOURCES.md](SOURCES.md). Si te sirven, dales también una estrella a los originales.
 
 - **Código y textos:** MIT. Mira [LICENSE](LICENSE).
 - **Capturas, personajes y retratos:** © Stratoma AI, fuera de la licencia MIT. Están aquí para enseñar el resultado. No los uses en tu juego. Haz los tuyos, que es lo divertido.
