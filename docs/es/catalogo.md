@@ -13,14 +13,44 @@ Una línea por pieza. La web la une con el fichero de cada skill, agente y géne
 - `art-bible`: Escribe contigo la guía de arte antes de producir nada.
 - `asset-audit`: Busca piezas perdidas, mal nombradas o demasiado pesadas.
 - `asset-spec`: Describe cada pieza de arte y escribe el texto para generarla.
+- `audit-steam-store-page`: Revisa la ficha del juego en Steam.
 - `balance-check`: Encuentra números que se disparan, estrategias que ganan siempre y economías rotas.
+- `blender-addon-development`: Escribe y comprueba complementos de Blender.
+- `blender-animation`: Anima, pasa movimientos entre esqueletos y revisa bucles.
+- `blender-asset-qa`: Revisa una pieza antes de darla por buena.
+- `blender-camera-framing`: Encuadra planos y mueve la cámara.
+- `blender-character-rigging`: Pone esqueleto a un personaje y comprueba cómo se dobla.
+- `blender-clothing`: Hace ropa que ajuste al personaje.
+- `blender-compositing`: Compone las pasadas del render.
+- `blender-core`: Maneja Blender, elige la herramienta y planea la pieza entera.
+- `blender-environment-kits`: Piezas modulares, terreno y dispersión para niveles.
+- `blender-export-pipelines`: Exporta al motor y comprueba el resultado.
+- `blender-facial-shapekeys`: Expresiones de la cara con formas clave.
+- `blender-game-optimization`: Mide las mallas y crea niveles de detalle.
+- `blender-gaussian-splats`: Trabaja con capturas de tipo Gaussian splat.
+- `blender-geometry-nodes`: Crea herramientas procedurales con nodos de geometría.
+- `blender-hair-grooming`: Peina pelo y pelaje.
+- `blender-hardsurface-modeling`: Modela objetos duros: máquinas, armas y muebles.
+- `blender-lighting-lookdev`: Ilumina y juzga el aspecto de una pieza.
+- `blender-pbr-materials`: Crea materiales PBR con valores creíbles.
+- `blender-pipeline-automation`: Automatiza tareas de Blender en lote.
+- `blender-rendering`: Configura y saca renders.
+- `blender-retopology-uv`: Rehace una malla limpia y despliega sus UV.
+- `blender-scene-setup`: Prepara una escena con unidades, fotogramas y color correctos.
+- `blender-sculpting`: Esculpe formas orgánicas.
+- `blender-simulation`: Simula tela, líquidos, humo y choques.
+- `blender-stylized-npr`: Estilos de dibujo y de pintura.
+- `blender-texture-baking`: Hornea el detalle en texturas.
 - `blender-to-unreal`: Hace decorado con guiones de Blender y lo lleva a Unreal midiendo cada paso.
+- `blender-video-editing`: Monta vídeo dentro de Blender.
+- `blender-weather-fx`: Lluvia, nieve y tiempo sobre las superficies.
 - `brainstorm`: Te ayuda a encontrar y elegir la idea del juego.
 - `bug-report`: Escribe un fallo con sus pasos para repetirlo y su gravedad.
 - `bug-triage`: Ordena los fallos abiertos: qué va primero y qué se repite.
 - `changelog`: Nombre antiguo de /write-changelog.
 - `code-art-2d`: Dibuja arte 2D con código cuando no hay generador de imágenes.
 - `code-review`: Revisa la arquitectura y la claridad del código escrito.
+- `codixel`: Píxel a partir de una imagen de referencia, revisado paso a paso.
 - `consistency-check`: Busca contradicciones entre los documentos de diseño.
 - `content-audit`: Compara lo que se prometió con lo que está hecho.
 - `create-architecture`: Escribe el plano técnico antes que el código.
@@ -41,6 +71,9 @@ Una línea por pieza. La web la une con el fichero de cada skill, agente y géne
 - `help`: Nombre antiguo de /next-step.
 - `hotfix`: Arregla una emergencia sin perder el rastro de lo que se hizo.
 - `jrpg-art`: Lleva a un personaje y un lugar desde la idea hasta una pantalla que se lee en el móvil.
+- `juice-apply`: Pone una de esas mejoras en el juego, con interruptor para quitarla.
+- `juice-principles`: Principios de sensación de impacto, con valores de partida.
+- `juice-scan`: Revisa el código del juego y dice dónde falta impacto, por orden.
 - `launch-checklist`: Repasa todo antes de lanzar: código, tienda, comunidad y aspectos legales.
 - `localize`: Prepara los textos para traducirlos y revisa cada idioma.
 - `map-2d`: Planea y construye mapas 2D con capas, choques y vista previa jugable.
@@ -48,8 +81,10 @@ Una línea por pieza. La web la une con el fichero de cada skill, agente y géne
 - `milestone-review`: Mira cómo va una entrega y si conviene seguir.
 - `next-step`: Te dice un solo paso: el siguiente.
 - `onboard`: Escribe la bienvenida para alguien que se une al proyecto.
+- `optimize-steam-tags`: Elige y ordena las etiquetas de Steam.
 - `patch-notes`: Cuenta los cambios en el idioma de quien juega.
 - `perf-profile`: Encuentra qué va lento y qué arreglar primero.
+- `pixelfx`: Efectos en píxel con código, usando la biblioteca pixelfx.
 - `playable-2d`: Empaqueta un minijuego entero en un solo HTML.
 - `playtest-report`: Ordena lo que viste cuando otros jugaron.
 - `project-settings`: Enseña y cambia los ajustes del proyecto.
@@ -63,11 +98,41 @@ Una línea por pieza. La web la une con el fichero de cada skill, agente y géne
 - `retrospective`: Mira qué fue bien y qué cambiar en la próxima vuelta.
 - `reverse-document`: Escribe los documentos que faltan leyendo el código.
 - `review-all-gdds`: Lee todo el diseño junto y busca choques y excesos.
+- `review-game-trailer`: Planea o revisa el tráiler del juego.
+- `scenario-godot-2d`: Control, casillas y cámara en 2D.
+- `scenario-godot-3d-world`: Niveles y mundos en 3D.
+- `scenario-godot-animation`: Animación, árboles y mezclas.
+- `scenario-godot-architecture`: Estructura del proyecto, escenas y datos.
+- `scenario-godot-audio`: Música, efectos y canales de audio.
+- `scenario-godot-expert`: Puerta de entrada a las guías de Godot: trampas de la 4 y cómo revisar.
+- `scenario-godot-gameplay`: Sistemas de juego.
+- `scenario-godot-multiplayer`: Varios jugadores en red.
+- `scenario-godot-performance-export`: Rendimiento y exportación del juego.
+- `scenario-godot-pipeline-automation`: Ejecución sin ventana y automatización.
+- `scenario-godot-rendering-lighting`: Imagen e iluminación.
+- `scenario-godot-shaders`: Sombreadores.
+- `scenario-godot-ui`: Menús y datos en pantalla.
+- `scenario-godot-vfx`: Partículas y efectos.
+- `scenario-roblox-animation`: Animación.
+- `scenario-roblox-architecture`: Estructura de una experiencia de Roblox.
+- `scenario-roblox-assets`: Importar y ordenar piezas.
+- `scenario-roblox-data`: Guardado de datos de cada jugador.
+- `scenario-roblox-environment`: Mapas, terreno y luz.
+- `scenario-roblox-expert`: Puerta de entrada a las guías de Roblox: trampas actuales y cómo revisar.
+- `scenario-roblox-gameplay`: Sistemas de juego.
+- `scenario-roblox-luau`: Código Luau.
+- `scenario-roblox-monetization`: Vender dentro del juego sin perder ni duplicar compras.
+- `scenario-roblox-networking`: Servidor, cliente y mensajes entre ellos.
+- `scenario-roblox-performance`: Rendimiento.
+- `scenario-roblox-tooling`: Herramientas, pruebas y preparación para publicar.
+- `scenario-roblox-ui`: Pantallas y botones.
+- `scenario-roblox-vfx-audio`: Efectos y sonido.
 - `scope-check`: Avisa si el proyecto ha crecido más de lo planeado.
 - `script-judge`: Puntúa un guion con ocho criterios y citas literales.
 - `security-audit`: Busca trampas posibles, partidas manipulables y datos expuestos.
 - `settings`: Nombre antiguo de /project-settings.
 - `setup-engine`: Elige el motor y fija su versión.
+- `sfxwright`: Planea, fabrica y revisa efectos de sonido, con la licencia de cada archivo.
 - `skill-improve`: Mejora una skill probando antes y después.
 - `skill-test`: Comprueba que una skill esté bien formada y haga lo que dice.
 - `smoke-check`: Prueba lo imprescindible antes de pasar a las pruebas largas.
@@ -92,6 +157,10 @@ Una línea por pieza. La web la une con el fichero de cada skill, agente y géne
 - `test-flakiness`: Caza las pruebas que a veces pasan y a veces no.
 - `test-helpers`: Escribe utilidades para hacer pruebas en tu motor.
 - `test-setup`: Monta las pruebas automáticas del proyecto.
+- `threejs-scalable-real-time-shadows`: Sombras en tiempo real en escenas grandes.
+- `threejs-sky-atmosphere-and-haze`: Cielo, atmósfera y neblina.
+- `threejs-visual-validation`: Demuestra con capturas que la imagen hace lo que dice.
+- `threejs-water-optics`: Agua de costa y de estanque.
 - `ux-design`: Diseña contigo una pantalla, un recorrido o los marcadores.
 - `ux-review`: Revisa ese diseño, también para quien no ve o no oye bien.
 - `vertical-slice`: Hace un trozo corto y acabado para saber si el juego entero es posible.

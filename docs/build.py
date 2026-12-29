@@ -262,7 +262,8 @@ def tools_page(lang):
 
 GROUPS_ES = {'Onboarding & Navigation': 'Empezar', 'Game Design': 'Diseño', 'Art & Assets': 'Arte', 'Story & Dialogue': 'Historia', 'Voices & Music': 'Voz y música', '2D & 3D Production': 'Producción 2D y 3D',
              'UX & Interface Design': 'Pantallas', 'Architecture': 'Arquitectura', 'Stories & Sprints': 'Tareas', 'Reviews & Analysis': 'Revisiones', 'QA & Testing': 'Pruebas', 'Production': 'Producción',
-             'Release': 'Publicar', 'Creative & Content': 'Prototipos y contenido', 'Team Orchestration': 'Equipos', 'Other names': 'Nombres antiguos'}
+             'Release': 'Publicar', 'Creative & Content': 'Prototipos y contenido', 'Team Orchestration': 'Equipos', 'Other names': 'Nombres antiguos',
+             'Game Feel & Sound': 'Sensación y sonido', 'Blender': 'Blender', 'Godot Guides': 'Guías de Godot', 'Roblox Guides': 'Guías de Roblox', 'Three.js Scenery': 'Escenario en Three.js', 'Trailer & Steam': 'Tráiler y Steam', 'Pixel Art Tools': 'Píxel'}
 
 
 def cat_page(lang, items):
