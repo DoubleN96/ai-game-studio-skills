@@ -36,7 +36,7 @@
     const run = () => {
       const words = flat(q.value).split(/\s+/).filter(Boolean); let n = 0
       for (const [e, s] of items) { const ok = (!kind || e.dataset.k === kind) && words.every(w => s.includes(w)); e.hidden = !ok; n += ok }
-      out.textContent = n ? out.dataset.n.replace('{n}', n) : out.dataset.none
+      out.textContent = n ? (n === 1 ? out.dataset.one : out.dataset.n.replace('{n}', n)) : out.dataset.none
       const u = new URLSearchParams(); if (q.value) u.set('q', q.value); if (kind) u.set('k', kind); history.replaceState(null, '', u.size ? `?${u}` : location.pathname)
     }
     const pick = k => { kind = k; kinds.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))) }

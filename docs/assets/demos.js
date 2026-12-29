@@ -130,7 +130,7 @@
           for (let i = 0; i < A.p.bits * k; i++) fx.push(spark(405 + dx, 190, rnd(-1.5, .6), rnd(140, 560), rnd(4, big ? 15 : 10), [YEL, PINK, PAP][i % 3], rnd(.3, .8)))
           tone(big ? 90 : 140, .2, 'square', .2, 0, 40); tone(900, .04, 'sawtooth', .06)
         } else tone(300, .05, 'sine', .08)
-        A.say(big ? t('Remate: el tercer golpe dura el doble.', 'Finisher: the third blow lasts twice as long.') : t(`Golpe ${n}. Pausa de ${A.on ? A.p.stop : 0} ms.`, `Hit ${n}. Pause of ${A.on ? A.p.stop : 0} ms.`), 'hit')
+        A.say(big && A.on ? t('Remate: el tercer golpe dura el doble.', 'Finisher: the third blow lasts twice as long.') : t(`Golpe ${n}. Pausa de ${A.on ? A.p.stop : 0} ms.`, `Hit ${n}. Pause of ${A.on ? A.p.stop : 0} ms.`), 'hit')
       }
       return {
         step(dt) {
@@ -497,7 +497,7 @@
           if (A.on) {
             const w = i === weak; known[i] = w; d = (w ? 11 : 7) * (broken ? A.p.mul : 1)
             if (broken) msg = t(`Sin guardia: ${d} de daño.`, `No guard: ${d} damage.`)
-            else if (w) { sh--; if (sh <= 0) { broken = 1; big = false; msg = t('¡Guardia rota! Pierde el turno.', 'Guard broken! It loses its turn.'); tone(700, .3, 'square', .14, 0, 90) } else msg = t(`Le duele. Escudos: ${sh}.`, `That hurts. Shields: ${sh}.`) } else msg = t('Apenas lo nota.', 'It hardly notices.')
+            else if (w) { sh--; if (sh <= 0) { broken = 2; big = false; msg = t('¡Guardia rota! Pierde el turno.', 'Guard broken! It loses its turn.'); tone(700, .3, 'square', .14, 0, 90) } else msg = t(`Le duele. Escudos: ${sh}.`, `That hurts. Shields: ${sh}.`) } else msg = t('Apenas lo nota.', 'It hardly notices.')
           } else msg = t(`${d} de daño, como siempre.`, `${d} damage, as always.`)
           d = Math.round(d); foe = Math.max(0, foe - d); pop.push({ x: 470, y: 120, s: `-${d}`, t: .9, c: d > 11 ? YEL : PAP, k: i }); tone(300 + i * 120, .12, 'square', .12)
           if (foe <= 0) { over = true; msg = t(`Has ganado en ${turn} turnos, con ${hp} de vida. Pulsa para otra ronda.`, `You won in ${turn} turns, with ${hp} health. Press for another round.`) }
